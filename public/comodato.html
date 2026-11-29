@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dayoub Locales</title>
+
+    <!-- Fuentes: Cinzel, Lora y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Logo en la pestaña del navegador -->
+    <link rel="icon" href="img/DayoubLogo.png" type="image/png">
+
+    <!-- Tus fuentes y archivos CSS -->
+    <link rel="stylesheet" href="style/default.css">
+    <link rel="stylesheet" href="style/comodatoMain.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="img/DayoubLogoTexto.png" alt="DayoubLocales">
+            </a>
+        </div>
+    </header>
+    <main>
+        <h1>Crear Comodato de un local</h1>
+
+        <form action="/comodato" method="POST">
+            <!-- 1. PLANO DE LOCALES -->
+            <h2>Elegir Local</h2>
+            <p class="instruccion-locales">Hacé clic sobre un local del plano para seleccionarlo:</p>
+
+            <input type="hidden" id="local" name="local" value="">
+
+            <section class="seccionLocales" role="radiogroup" aria-label="Plano de locales">
+                <div class="plano-botones">
+                    <button type="button" class="local-opcion local-btn" data-local="Local 1" role="radio"
+                        aria-checked="false">
+                        <span>Local 1</span>
+                    </button>
+
+                    <button type="button" class="local-opcion local-btn local-doble" data-local="Local 2" role="radio"
+                        aria-checked="false">
+                        <span>Local 2</span>
+                    </button>
+
+                    <button type="button" class="local-opcion local-btn" data-local="Local 3" role="radio"
+                        aria-checked="false">
+                        <span>Local 3</span>
+                    </button>
+
+                    <button type="button" class="local-opcion local-btn local-esquina" data-local="Local 4" role="radio"
+                        aria-checked="false">
+                        <span>Local 4</span>
+                    </button>
+                </div>
+
+                <p class="estado-local">
+                    Local seleccionado: <strong id="textoLocalSeleccionado">Ninguno</strong>
+                </p>
+                <p class="error-local" id="errorLocal" hidden>
+                    Por favor, seleccioná un local del plano antes de continuar.
+                </p>
+            </section>
+
+            <!-- 2. DATOS DEL COMODANTE -->
+            <h2>Datos del Comodante</h2>
+
+            <div class="fila-campos">
+                <div class="campo">
+                    <label for="nombre_completo">Nombre completo:</label>
+                    <input type="text" id="nombre_completo" name="nombre_completo" placeholder="Ej: Juan Pérez"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="cuit">CUIT:</label>
+                    <input type="text" id="cuit" name="cuit" placeholder="Ej: 20-12345678-9" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="domicilio">Domicilio del comodante:</label>
+                <input type="text" id="domicilio" name="domicilio" placeholder="Ej: Av. Argentina 450, Neuquén"
+                    required>
+            </div>
+
+            <fieldset class="grupo-genero">
+                <legend>Género:</legend>
+                <div class="opciones-genero">
+                    <label class="opcion-radio">
+                        <input type="radio" name="genero" value="Hombre" required>
+                        <span>Hombre</span>
+                    </label>
+                    <label class="opcion-radio">
+                        <input type="radio" name="genero" value="Mujer" required>
+                        <span>Mujer</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- 3. DATOS DEL INMUEBLE -->
+            <h2>Datos del Inmueble</h2>
+
+            <div class="fila-campos">
+                <div class="campo">
+                    <label for="nomenclatura_catastral">Nomenclatura catastral:</label>
+                    <input type="text" id="nomenclatura_catastral" name="nomenclatura_catastral"
+                        placeholder="Ej: 09-20-054-1234" required>
+                </div>
+
+                <div class="campo">
+                    <label for="calle_inmueble">Calle del inmueble:</label>
+                    <input type="text" id="calle_inmueble" name="calle_inmueble" placeholder="Ej: San Martín 820"
+                        required>
+                </div>
+            </div>
+
+            <!-- 4. PLAZO DEL COMODATO -->
+            <h2>Plazo del Comodato</h2>
+
+            <div class="fila-campos">
+                <div class="campo">
+                    <label for="fecha_inicio">Fecha de inicio:</label>
+                    <input type="date" id="fecha_inicio" name="fecha_inicio" required>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha_fin">Fecha de finalización:</label>
+                    <input type="date" id="fecha_fin" name="fecha_fin" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="plazo_meses">Duración calculada en meses:</label>
+                <input type="text" id="plazo_meses" name="plazo_meses"
+                    placeholder="Se calcula automáticamente al elegir las fechas" readonly>
+                <input type="hidden" id="plazo_meses_numero" name="plazo_meses_numero" value="">
+                <p class="error-local" id="errorFechas" hidden>
+                    La fecha de finalización debe ser posterior a la fecha de inicio.
+                </p>
+            </div>
+
+            <button type="submit">Generar Comodato</button>
+        </form>
+    </main>
+    <footer>
+        <div>
+            <section>
+                <h2>Dayoub Locales</h2>
+                <p>Breve descripción del negocio o proyecto.</p>
+            </section>
+
+            <nav aria-label="Navegación principal del pie de página">
+                <h2>Navegación</h2>
+                <ul>
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/locales">Locales</a></li>
+                    <li><a href="/nosotros">Nosotros</a></li>
+                    <li><a href="/contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <p>Calle Ejemplo 123</p>
+                    <p><a href="tel:+5492990000000">+54 9 299 000 0000</a></p>
+                    <p><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
+                </address>
+            </section>
+
+        </div>
+
+        <div>
+            <small>© 2026 Nombre de la marca. Todos los derechos reservados.</small>
+            <nav aria-label="Enlaces legales">
+                <ul>
+                    <li><a href="/privacidad">Política de privacidad</a></li>
+                    <li><a href="/terminos">Términos y condiciones</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/comotado.js"></script>
+
+</body>
+
+</html>
