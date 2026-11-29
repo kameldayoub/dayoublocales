@@ -70,26 +70,46 @@
                 </p>
             </section>
 
-            <!-- 2. DATOS DEL COMODANTE -->
-            <h2>Datos del Comodante</h2>
+            <!-- 2. DATOS DEL COMODATARIO -->
+            <h2>Datos del Comodatario</h2>
 
             <div class="fila-campos">
                 <div class="campo">
-                    <label for="nombre_completo">Nombre completo:</label>
-                    <input type="text" id="nombre_completo" name="nombre_completo" placeholder="Ej: Juan Pérez"
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: María de los Ángeles" required>
+                </div>
+
+                <div class="campo">
+                    <label for="apellido">Apellido:</label>
+                    <input type="text" id="apellido" name="apellido" placeholder="Ej: Camacho" required>
+                </div>
+            </div>
+
+            <div class="fila-campos">
+                <div class="campo">
+                    <label for="cuit">CUIT:</label>
+                    <input type="text" id="cuit" name="cuit" placeholder="Ej: 27-32986616-0" required>
+                </div>
+
+                <div class="campo">
+                    <label for="ciudad_comodatario">Ciudad / Provincia:</label>
+                    <input type="text" id="ciudad_comodatario" name="ciudad_comodatario" placeholder="Ej: Neuquén"
+                        required>
+                </div>
+            </div>
+
+            <div class="fila-campos">
+                <div class="campo">
+                    <label for="calle_comodatario">Calle del domicilio:</label>
+                    <input type="text" id="calle_comodatario" name="calle_comodatario" placeholder="Ej: Figueroa"
                         required>
                 </div>
 
                 <div class="campo">
-                    <label for="cuit">CUIT:</label>
-                    <input type="text" id="cuit" name="cuit" placeholder="Ej: 20-12345678-9" required>
+                    <label for="numero_comodatario">Número del domicilio:</label>
+                    <input type="text" id="numero_comodatario" name="numero_comodatario" placeholder="Ej: 2062"
+                        required>
                 </div>
-            </div>
-
-            <div class="campo">
-                <label for="domicilio">Domicilio del comodante:</label>
-                <input type="text" id="domicilio" name="domicilio" placeholder="Ej: Av. Argentina 450, Neuquén"
-                    required>
             </div>
 
             <fieldset class="grupo-genero">
@@ -111,15 +131,13 @@
 
             <div class="fila-campos">
                 <div class="campo">
-                    <label for="nomenclatura_catastral">Nomenclatura catastral:</label>
-                    <input type="text" id="nomenclatura_catastral" name="nomenclatura_catastral"
-                        placeholder="Ej: 09-20-054-1234" required>
+                    <label for="calle_inmueble">Calle del local:</label>
+                    <input type="text" id="calle_inmueble" name="calle_inmueble" placeholder="Ej: Figueroa" required>
                 </div>
 
                 <div class="campo">
-                    <label for="calle_inmueble">Calle del inmueble:</label>
-                    <input type="text" id="calle_inmueble" name="calle_inmueble" placeholder="Ej: San Martín 820"
-                        required>
+                    <label for="numero_inmueble">Número del local:</label>
+                    <input type="text" id="numero_inmueble" name="numero_inmueble" placeholder="Ej: 2006" required>
                 </div>
             </div>
 
@@ -190,7 +208,7 @@
         </div>
     </footer>
 
-    <script src="js/comotado.js"></script>
+    <script src="js/comodato.js"></script>
 
 </body>
 

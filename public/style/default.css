@@ -102,7 +102,7 @@ header {
 }
 
 .header-logo img {
-  height: 125px;
+  height: 84px;
   width: auto;
   object-fit: contain;
   transition: transform var(--transition), opacity var(--transition);
