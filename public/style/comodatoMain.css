@@ -166,13 +166,13 @@ main form label {
 /* Estado Seleccionado */
 .local-btn.activo {
   z-index: 3;
-  background-color: var(--color-bordo);
+  background-color: var(--color-terracota);
   border-color: var(--color-bordo);
   color: var(--color-texto-claro);
 }
 
 .local-btn.activo span {
-  background-color: var(--color-bordo);
+  background-color: var(--color-terracota);
 }
 
 .local-btn.local-doble.activo::before {

@@ -122,7 +122,7 @@ function crearPdfComodato(datos) {
         .text('CONTRATO DE COMODATO', { align: 'center', underline: true })
         .moveDown(1.2);
 
-      doc.fontSize(11);
+      doc.fontSize(12);
 
       // --- ENCABEZADO DE PARTES ---
       escribirParrafo(doc, [
@@ -163,7 +163,7 @@ function crearPdfComodato(datos) {
         {
           texto:
             'La cosa comodatada está en excelente estado de conservación, con las siguientes particularidades: ' +
-            'salón, sanitarios, termotanque, herrajes, llaves, vidrios, carpintería, instalaciones eléctricas, de agua y demás accesorios.'
+            'salón, sanitarios, herrajes, llaves, vidrios, carpintería, instalaciones eléctricas, de agua y demás accesorios.'
         }
       ]);
       doc.moveDown(0.7);
@@ -258,16 +258,6 @@ function crearPdfComodato(datos) {
       doc.font('Times-Roman').fontSize(10.5);
       doc.text('______________________________', 60, yFirmas, { width: anchoCol, align: 'center' });
       doc.text('______________________________', 320, yFirmas, { width: anchoCol, align: 'center' });
-
-      const yRol = yFirmas + 16;
-      doc.font('Times-Bold').fontSize(10);
-      doc.text('EL COMODANTE', 60, yRol, { width: anchoCol, align: 'center' });
-      doc.text(rolComodatario, 320, yRol, { width: anchoCol, align: 'center' });
-
-      const yNombre = yRol + 14;
-      doc.font('Times-Roman').fontSize(9.5);
-      doc.text(COMODANTE.nombre, 60, yNombre, { width: anchoCol, align: 'center' });
-      doc.text(nombreComodatario, 320, yNombre, { width: anchoCol, align: 'center' });
 
       doc.end();
     } catch (error) {
