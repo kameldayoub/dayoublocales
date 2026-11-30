@@ -97,7 +97,7 @@ function crearPdfDesalojo(datos) {
         .text('COMODATO DE DESOCUPACIÓN.', { align: 'center', underline: true })
         .moveDown(1.2);
 
-      doc.fontSize(11);
+      doc.fontSize(12);
 
       // --- ENCABEZADO DE PARTES ---
       escribirParrafo(doc, [
@@ -209,24 +209,6 @@ function crearPdfDesalojo(datos) {
 
       doc.font('Times-Roman').fontSize(10.5);
       doc.text('__________________________________', xCentrado, yFirma, {
-        width: anchoFirma,
-        align: 'center'
-      });
-
-      doc.font('Times-Bold').fontSize(10);
-      doc.text(rolComodatario, xCentrado, yFirma + 16, {
-        width: anchoFirma,
-        align: 'center'
-      });
-
-      doc.font('Times-Roman').fontSize(9.5);
-      doc.text(nombreComodatario, xCentrado, yFirma + 30, {
-        width: anchoFirma,
-        align: 'center'
-      });
-
-      doc.font('Times-Roman').fontSize(9.5);
-      doc.text(`CUIT: ${cuit}`, xCentrado, yFirma + 44, {
         width: anchoFirma,
         align: 'center'
       });
