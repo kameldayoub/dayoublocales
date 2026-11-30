@@ -1,29 +1,41 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const formulario = document.getElementById('formDesalojo');
-  const tarjetasLocal = document.querySelectorAll('.local-card');
+  const formulario = document.querySelector('.main-desalojo form');
+  const botonesLocal = document.querySelectorAll('.local-opcion');
   const inputLocal = document.getElementById('local');
+  const textoLocalSeleccionado = document.getElementById('textoLocalSeleccionado');
   const errorLocal = document.getElementById('errorLocal');
-  const errorGeneral = document.getElementById('errorGeneral');
 
-  // 1. Selección de local en la cinta horizontal
-  tarjetasLocal.forEach((tarjeta) => {
-    tarjeta.addEventListener('click', () => {
-      tarjetasLocal.forEach((btn) => btn.classList.remove('seleccionado'));
-      tarjeta.classList.add('seleccionado');
-      inputLocal.value = tarjeta.dataset.local;
-      errorLocal.hidden = true;
+  // 1. Selección de local en el plano
+  botonesLocal.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      botonesLocal.forEach((btn) => {
+        btn.classList.remove('seleccionado', 'activo');
+        btn.setAttribute('aria-checked', 'false');
+      });
+
+      boton.classList.add('seleccionado', 'activo');
+      boton.setAttribute('aria-checked', 'true');
+
+      const localElegido = boton.dataset.local;
+      inputLocal.value = localElegido;
+      if (textoLocalSeleccionado) {
+        textoLocalSeleccionado.textContent = localElegido;
+      }
+      if (errorLocal) {
+        errorLocal.hidden = true;
+      }
     });
   });
 
   // 2. Envío al servidor (/api/desalojo/generar) y descarga del PDF
   formulario.addEventListener('submit', async (e) => {
     e.preventDefault();
-    errorGeneral.hidden = true;
-    errorGeneral.textContent = '';
 
     if (!inputLocal.value) {
-      errorLocal.hidden = false;
-      document.querySelector('.seccionLocales').scrollIntoView({
+      if (errorLocal) {
+        errorLocal.hidden = false;
+      }
+      document.querySelector('.seccionLocales')?.scrollIntoView({
         behavior: 'smooth',
         block: 'center'
       });
@@ -85,8 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       window.URL.revokeObjectURL(urlDescarga);
     } catch (error) {
-      errorGeneral.textContent = error.message;
-      errorGeneral.hidden = false;
+      alert(error.message);
     } finally {
       botonSubmit.disabled = false;
       botonSubmit.textContent = textoOriginal;

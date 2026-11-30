@@ -1,4 +1,4 @@
-const desalojoService = require('../services/desalojoService');
+const desalojoService = require("../services/desalojoService");
 
 async function generarDesalojo(req, res) {
   try {
@@ -12,7 +12,7 @@ async function generarDesalojo(req, res) {
       ciudad_comodatario,
       genero,
       calle_inmueble,
-      numero_inmueble
+      numero_inmueble,
     } = req.body;
 
     // 1. Validar campos obligatorios
@@ -26,27 +26,37 @@ async function generarDesalojo(req, res) {
       ciudad_comodatario,
       genero,
       calle_inmueble,
-      numero_inmueble
+      numero_inmueble,
     };
 
     const faltantes = Object.entries(camposRequeridos)
-      .filter(([, valor]) => !valor || String(valor).trim() === '')
+      .filter(([, valor]) => !valor || String(valor).trim() === "")
       .map(([campo]) => campo);
 
     if (faltantes.length > 0) {
       return res.status(400).json({
-        error: `Faltan campos obligatorios: ${faltantes.join(', ')}`
+        error: `Faltan campos obligatorios: ${faltantes.join(", ")}`,
       });
     }
 
     // 2. Validar valores permitidos
-const localesValidos = ['Local 1', 'Local 2', 'Local 3', 'Local 4', 'Local 9'];
+    const localesValidos = [
+      "Local 1",
+      "Local 2",
+      "Local 3",
+      "Local 4",
+      "Local 9",
+    ];
     if (!localesValidos.includes(local)) {
-      return res.status(400).json({ error: 'El local seleccionado no es válido.' });
+      return res
+        .status(400)
+        .json({ error: "El local seleccionado no es válido." });
     }
 
-    if (genero !== 'Hombre' && genero !== 'Mujer') {
-      return res.status(400).json({ error: 'El género debe ser Hombre o Mujer.' });
+    if (genero !== "Hombre" && genero !== "Mujer") {
+      return res
+        .status(400)
+        .json({ error: "El género debe ser Hombre o Mujer." });
     }
 
     // 3. Armar objeto limpio y llamar al service
@@ -60,23 +70,27 @@ const localesValidos = ['Local 1', 'Local 2', 'Local 3', 'Local 4', 'Local 9'];
       ciudad_comodatario: ciudad_comodatario.trim(),
       genero,
       calle_inmueble: calle_inmueble.trim(),
-      numero_inmueble: String(numero_inmueble).trim()
+      numero_inmueble: String(numero_inmueble).trim(),
     };
 
-    const { pdfBuffer, nombreArchivo } = await desalojoService.crearPdfDesalojo(datosValidados);
+    const { pdfBuffer, nombreArchivo } =
+      await desalojoService.crearPdfDesalojo(datosValidados);
 
     // 4. Enviar PDF para descarga
-    res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="${nombreArchivo}"`);
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="${nombreArchivo}"`,
+    );
     return res.send(pdfBuffer);
   } catch (error) {
-    console.error('Error en desalojoController:', error);
+    console.error("Error en desalojoController:", error);
     return res.status(500).json({
-      error: 'Ocurrió un error interno al generar el PDF de desocupación.'
+      error: "Ocurrió un error interno al generar el PDF de desocupación.",
     });
   }
 }
 
 module.exports = {
-  generarDesalojo
+  generarDesalojo,
 };
