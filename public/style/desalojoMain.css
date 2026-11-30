@@ -1,0 +1,232 @@
+.main-desalojo {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem 3.5rem;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.main-desalojo * {
+  box-sizing: border-box;
+}
+
+.contenedor-formulario {
+  width: 100%;
+  max-width: 780px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.encabezado-form {
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1rem;
+}
+
+.encabezado-form h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.6rem;
+  color: #0f172a;
+}
+
+.encabezado-form p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #64748b;
+}
+
+.main-desalojo h2 {
+  font-size: 1.05rem;
+  color: #1e293b;
+  margin: 1.6rem 0 0.85rem;
+  padding-left: 0.65rem;
+  border-left: 4px solid #0f172a;
+}
+
+/* --- CINTA HORIZONTAL DE LOCALES --- */
+.seccionLocales {
+  margin-bottom: 1rem;
+}
+
+.cinta-locales {
+  display: flex;
+  width: 100%;
+  min-height: 92px;
+  border: 2px solid #1e293b;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.local-card {
+  flex: 1;
+  border: none;
+  border-right: 2px solid #1e293b;
+  background: transparent;
+  cursor: pointer;
+  padding: 1rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #1e293b;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  position: relative;
+}
+
+.local-card:last-child {
+  border-right: none;
+}
+
+/* Local 2: doble ancho con línea divisoria punteada central */
+.local-card.local-doble {
+  flex: 2;
+}
+
+.local-card.local-doble::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 50%;
+  border-left: 2px dashed rgba(30, 41, 59, 0.35);
+  pointer-events: none;
+}
+
+.local-card:hover {
+  background: #e2e8f0;
+}
+
+.local-card.seleccionado {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.local-card.local-doble.seleccionado::after {
+  border-left-color: rgba(255, 255, 255, 0.45);
+}
+
+/* --- FILAS Y CAMPOS --- */
+.fila-campos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.campo input {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.96rem;
+  color: #0f172a;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+}
+
+/* --- GÉNERO --- */
+.grupo-genero {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.8rem 1rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.grupo-genero legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+  padding: 0 0.4rem;
+}
+
+.opciones-genero {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.35rem;
+}
+
+.opcion-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+/* --- ERRORES Y BOTÓN --- */
+.mensaje-error {
+  color: #b91c1c;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin: 0.5rem 0 0;
+}
+
+.btn-generar {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.95rem 1.25rem;
+  border: none;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-generar:hover:not(:disabled) {
+  background: #1e293b;
+}
+
+.btn-generar:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn-generar:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 640px) {
+  .contenedor-formulario {
+    padding: 1.35rem;
+  }
+
+  .fila-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .cinta-locales {
+    min-height: 78px;
+  }
+
+  .local-card {
+    font-size: 0.85rem;
+  }
+}

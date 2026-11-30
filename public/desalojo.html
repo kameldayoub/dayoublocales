@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dayoub Locales</title>
+
+    <!-- Fuentes: Cinzel, Lora y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Logo en la pestaña del navegador -->
+    <link rel="icon" href="img/DayoubLogo.png" type="image/png">
+
+    <!-- Tus fuentes y archivos CSS -->
+    <link rel="stylesheet" href="style/default.css">
+    <link rel="stylesheet" href="style/desalojoMain.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="img/DayoubLogoTexto.png" alt="DayoubLocales">
+            </a>
+        </div>
+    </header>
+    
+    <main class="main-desalojo">
+        <section class="contenedor-formulario">
+            <div class="encabezado-form">
+                <h1>Comodato de Desocupación</h1>
+                <p>Las fechas de entrega y firma quedarán en blanco para completar a mano.</p>
+            </div>
+
+            <form id="formDesalojo" novalidate>
+                <!-- 1. SELECCIÓN DE LOCAL -->
+                <h2>Seleccionar Local</h2>
+                <div class="seccionLocales">
+                    <div class="cinta-locales" role="radiogroup" aria-label="Selección de local">
+                        <button type="button" class="local-card" data-local="Local 1">
+                            <span class="local-numero">Local 1</span>
+                        </button>
+                        <button type="button" class="local-card local-doble" data-local="Local 2">
+                            <span class="local-numero">Local 2</span>
+                        </button>
+                        <button type="button" class="local-card" data-local="Local 3">
+                            <span class="local-numero">Local 3</span>
+                        </button>
+                        <button type="button" class="local-card" data-local="Local 4">
+                            <span class="local-numero">Local 4</span>
+                        </button>
+                    </div>
+                    <input type="hidden" id="local" name="local" required>
+                    <p id="errorLocal" class="mensaje-error" hidden>Seleccioná un local para continuar.</p>
+                </div>
+
+                <!-- 2. DATOS DEL COMODATARIO -->
+                <h2>Datos del Comodatario</h2>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: María Cristina" required>
+                    </div>
+                    <div class="campo">
+                        <label for="apellido">Apellido:</label>
+                        <input type="text" id="apellido" name="apellido" placeholder="Ej: Cucurullo" required>
+                    </div>
+                </div>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="cuit">CUIT:</label>
+                        <input type="text" id="cuit" name="cuit" placeholder="Ej: 27-30941855-2" required>
+                    </div>
+                    <div class="campo">
+                        <label for="ciudad_comodatario">Ciudad / Provincia:</label>
+                        <input type="text" id="ciudad_comodatario" name="ciudad_comodatario" placeholder="Ej: Neuquén" required>
+                    </div>
+                </div>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="calle_comodatario">Calle del domicilio:</label>
+                        <input type="text" id="calle_comodatario" name="calle_comodatario" placeholder="Ej: Formosa" required>
+                    </div>
+                    <div class="campo">
+                        <label for="numero_comodatario">Número del domicilio:</label>
+                        <input type="text" id="numero_comodatario" name="numero_comodatario" placeholder="Ej: 856" required>
+                    </div>
+                </div>
+
+                <fieldset class="grupo-genero">
+                    <legend>Género:</legend>
+                    <div class="opciones-genero">
+                        <label class="opcion-radio">
+                            <input type="radio" name="genero" value="Hombre" required>
+                            <span>Hombre</span>
+                        </label>
+                        <label class="opcion-radio">
+                            <input type="radio" name="genero" value="Mujer" required>
+                            <span>Mujer</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- 3. DATOS DEL INMUEBLE -->
+                <h2>Datos del Inmueble</h2>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="calle_inmueble">Calle del local:</label>
+                        <input type="text" id="calle_inmueble" name="calle_inmueble" placeholder="Ej: Figueroa" required>
+                    </div>
+                    <div class="campo">
+                        <label for="numero_inmueble">Número del local:</label>
+                        <input type="text" id="numero_inmueble" name="numero_inmueble" placeholder="Ej: 2006" required>
+                    </div>
+                </div>
+
+                <p id="errorGeneral" class="mensaje-error" hidden></p>
+
+                <button type="submit" class="btn-generar">Generar PDF de Desocupación</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <section>
+                <h2>Dayoub Locales</h2>
+                <p>Breve descripción del negocio o proyecto.</p>
+            </section>
+
+            <nav aria-label="Navegación principal del pie de página">
+                <h2>Navegación</h2>
+                <ul>
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/locales">Locales</a></li>
+                    <li><a href="/nosotros">Nosotros</a></li>
+                    <li><a href="/contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <p>Calle Ejemplo 123</p>
+                    <p><a href="tel:+5492990000000">+54 9 299 000 0000</a></p>
+                    <p><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
+                </address>
+            </section>
+
+        </div>
+
+        <div>
+            <small>© 2026 Nombre de la marca. Todos los derechos reservados.</small>
+            <nav aria-label="Enlaces legales">
+                <ul>
+                    <li><a href="/privacidad">Política de privacidad</a></li>
+                    <li><a href="/terminos">Términos y condiciones</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/comodato.js"></script>
+
+</body>
+
+</html>
