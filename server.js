@@ -1,6 +1,6 @@
 const express = require('express');
 const path = require('path');
-const comodatoRoute = require('./routes/comodatoRoute');
+const comodatoRoute = require('./routers/comodatoRoute');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
