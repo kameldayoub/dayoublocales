@@ -1,4 +1,8 @@
+// antes
 const PDFDocument = require('pdfkit');
+
+// después
+const PDFDocument = require('pdfkit/js/pdfkit.standalone.js');
 
 // Datos fijos del Comodante y del inmueble
 const COMODANTE = {
