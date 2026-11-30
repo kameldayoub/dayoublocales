@@ -31,6 +31,23 @@ opcionesLocales.forEach((opcion) => {
   });
 });
 
+// --- NAVEGACIÓN ENTRE PLANTAS ---
+const tabsPiso = document.querySelectorAll(".tab-piso");
+const planos = document.querySelectorAll(".plano-botones");
+
+tabsPiso.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    tabsPiso.forEach((t) => {
+      const activa = t === tab;
+      t.classList.toggle("activo", activa);
+      t.setAttribute("aria-selected", String(activa));
+    });
+    planos.forEach((p) => {
+      p.hidden = p.dataset.piso !== tab.dataset.piso;
+    });
+  });
+});
+
 // Evita enviar el formulario si no se eligió un local
 // --- 4. ENVÍO AL SERVIDOR (/api/comodato/generar) Y DESCARGA DEL PDF ---
 formulario.addEventListener("submit", async (e) => {
@@ -56,8 +73,13 @@ formulario.addEventListener("submit", async (e) => {
   const botonSubmit = formulario.querySelector('button[type="submit"]');
 
   // Rejunte de toda la información del formulario
+  // Planta y tipo (comercial / residencial) según el plano del botón elegido
+  const planoElegido = document.querySelector(".local-opcion.activo")?.closest(".plano-botones");
+
   const datosComodato = {
     local: inputLocal.value,
+    tipo: planoElegido ? planoElegido.dataset.tipo : "comercial",
+    piso: planoElegido ? planoElegido.dataset.piso : "1",
     nombre: document.getElementById("nombre").value.trim(),
     apellido: document.getElementById("apellido").value.trim(),
     cuit: document.getElementById("cuit").value.trim(),

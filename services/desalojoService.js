@@ -1,4 +1,3 @@
-
 const PDFDocument = require('pdfkit/js/pdfkit.standalone.js');
 
 const COMODANTE = {
@@ -21,8 +20,10 @@ function formatearLocal(local) {
   return match ? `Local (${match[0]})` : local;
 }
 
+// Con { relleno: true } completa el último renglón con guiones hasta el margen derecho.
 function escribirParrafo(doc, segmentos, opciones = {}) {
-  const config = { align: 'justify', lineGap: 3.5, ...opciones };
+  const { relleno = false, ...resto } = opciones;
+  const config = { align: 'justify', lineGap: 3.5, ...resto };
 
   segmentos.forEach((seg, index) => {
     const esUltimo = index === segmentos.length - 1;
@@ -30,9 +31,24 @@ function escribirParrafo(doc, segmentos, opciones = {}) {
       .font(seg.negrita ? 'Times-Bold' : 'Times-Roman')
       .text(seg.texto, {
         ...config,
-        continued: !esUltimo
+        continued: relleno || !esUltimo
       });
   });
+
+  if (relleno) {
+    doc.font('Times-Roman');
+    const anchoUtil = doc.page.width - doc.page.margins.left - doc.page.margins.right;
+    const usado = doc._wrapper && typeof doc._wrapper.continuedX === 'number' ? doc._wrapper.continuedX : null;
+
+    // Si pdfkit no informa dónde termina el renglón, se usa un relleno corto fijo.
+    let guiones = '--------';
+    if (usado !== null) {
+      const cantidad = Math.floor((anchoUtil - usado) / doc.widthOfString('-')) - 3;
+      guiones = cantidad >= 1 ? '-'.repeat(cantidad) : ' ';
+    }
+
+    doc.text(guiones, { ...config, continued: false });
+  }
 }
 
 function crearPdfDesalojo(datos) {
@@ -97,7 +113,7 @@ function crearPdfDesalojo(datos) {
         .text('COMODATO DE DESOCUPACIÓN.', { align: 'center', underline: true })
         .moveDown(1.2);
 
-      doc.fontSize(12);
+      doc.fontSize(11);
 
       // --- ENCABEZADO DE PARTES ---
       escribirParrafo(doc, [
@@ -130,16 +146,16 @@ function crearPdfDesalojo(datos) {
           texto:
             ', en la Ciudad de Neuquén, que EL COMODANTE recibe libre de toda ocupación u objetos extraños a la locación ' +
             'y en las condiciones de buen estado y conservación que corresponde por COMODATO para el día ' +
-            '___________________________ y a cuyo fin para ese momento las partes se constituyen en el aludido inmueble.-'
+            '___/___/______ y a cuyo fin para ese momento las partes se constituyen en el aludido inmueble.'
         }
-      ]);
+      ], { relleno: true });
       doc.moveDown(0.75);
 
       // --- CLÁUSULA 2 ---
       escribirParrafo(doc, [
         { texto: '2. ', negrita: true },
-        { texto: `Se deja constancia que ${rolComodatario} es el único ocupante del inmueble. --------` }
-      ]);
+        { texto: `Se deja constancia que ${rolComodatario} es el único ocupante del inmueble.` }
+      ], { relleno: true });
       doc.moveDown(0.75);
 
       // --- CLÁUSULA 3 ---
@@ -150,7 +166,7 @@ function crearPdfDesalojo(datos) {
             'El presente acuerdo de voluntades no implica, y así lo declaran expresamente las partes, renovación, ' +
             'prórroga ni tácitas reconducciones del contrato de COMODATO celebrado oportunamente por ambas.'
         }
-      ]);
+      ], { relleno: true });
       doc.moveDown(0.75);
 
       // --- CLÁUSULA 4 ---
@@ -163,7 +179,7 @@ function crearPdfDesalojo(datos) {
             'podrá demandar el resarcimiento por los daños y perjuicios por la vía judicial correspondiente para la ' +
             'homologación judicial de conformidad a lo dispuesto en la cláusula siguiente.'
         }
-      ]);
+      ], { relleno: true });
       doc.moveDown(0.75);
 
       // --- CLÁUSULA 5 ---
@@ -173,9 +189,9 @@ function crearPdfDesalojo(datos) {
           texto:
             'Queda facultado EL COMODANTE para solicitar la homologación judicial de este convenio ante Juez competente ' +
             'a los efectos que se le otorgue fuerza de sentencia y/o iniciar demanda anticipada de desalojo para ' +
-            'diligenciado en la oportunidad prevista para la desocupación.---'
+            'diligenciado en la oportunidad prevista para la desocupación.'
         }
-      ]);
+      ], { relleno: true });
       doc.moveDown(0.75);
 
       // --- CLÁUSULA 6 (fecha de firma en blanco para completar) ---
@@ -197,9 +213,9 @@ function crearPdfDesalojo(datos) {
           texto:
             ', las que se someten a la jurisdicción ordinaria de los tribunales de la Ciudad de Neuquén. ' +
             'A los fines legales pertinentes, se firma un ejemplar de un mismo tenor y a un solo efecto, ' +
-            'en la ciudad de Neuquén a los _______ días, del mes de ___________________ del año __________.'
+            'en la ciudad de Neuquén a los ___ días, del mes de __________________ del año _____.'
         }
-      ]);
+      ], { relleno: true });
 
       // --- FIRMA ÚNICA (SOLO COMODATARIA / COMODATARIO) ---
       doc.moveDown(4.5);
@@ -212,6 +228,7 @@ function crearPdfDesalojo(datos) {
         width: anchoFirma,
         align: 'center'
       });
+
 
       doc.end();
     } catch (error) {

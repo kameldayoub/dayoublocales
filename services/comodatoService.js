@@ -1,4 +1,3 @@
-// después
 const PDFDocument = require('pdfkit/js/pdfkit.standalone.js');
 
 // Datos fijos del Comodante y del inmueble
@@ -10,6 +9,28 @@ const COMODANTE = {
 };
 
 const NOMENCLATURA_CATASTRAL = '09-20-076-7330-0000';
+
+// Textos que cambian según el tipo de contrato.
+// "comercial" = locales de la Planta 1. "residencial" = departamentos (Plantas 2 y 3).
+const TERCERA_BASE =
+  'El uso que deberá darse a la cosa comodatada es como uso comercial y se prohíbe darle un uso distinto, ' +
+  'estableciéndose como cláusula penal por su transgresión de $ 5000,00 por día, además de la rescisión ' +
+  'del Comodato por culpa del Comodatario, y por los daños y perjuicios.-';
+
+const PLANTILLAS = {
+  comercial: {
+    segunda:
+      'La cosa comodatada está en excelente estado de conservación, con las siguientes particularidades: ' +
+      'salón, sanitarios, termotanque, herrajes, llaves, vidrios, carpintería, instalaciones eléctricas, de agua y demás accesorios.',
+    tercera: TERCERA_BASE
+  },
+  residencial: {
+    segunda:
+      'La cosa comodatada está en excelente estado de conservación, con las siguientes particularidades: ' +
+      'salón, sanitarios, herrajes, llaves, vidrios, carpintería, instalaciones eléctricas, de agua y demás accesorios.',
+    tercera: TERCERA_BASE
+  }
+};
 
 const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -50,14 +71,17 @@ function escribirParrafo(doc, segmentos, opciones = {}) {
       .font(seg.negrita ? 'Times-Bold' : 'Times-Roman')
       .text(seg.texto, {
         ...config,
+        underline: Boolean(seg.subrayado),
         continued: !esUltimo
       });
   });
 }
 
-function crearPdfComodato(datos) {
+function generarPdfComodato(datos, tipo) {
   return new Promise((resolve, reject) => {
     try {
+      const plantilla = PLANTILLAS[tipo] || PLANTILLAS.comercial;
+
       const {
         local,
         nombre,
@@ -147,7 +171,8 @@ function crearPdfComodato(datos) {
 
       // --- CLÁUSULA PRIMERA ---
       escribirParrafo(doc, [
-        { texto: 'PRIMERA: ', negrita: true },
+        { texto: 'PRIMERA', negrita: true, subrayado: true },
+        { texto: ': ' },
         { texto: `El Comodante entrega ${entregaA}, un inmueble en la calle ` },
         { texto: direccionLocal, negrita: true },
         { texto: ', ' },
@@ -160,30 +185,30 @@ function crearPdfComodato(datos) {
 
       // --- CLÁUSULA SEGUNDA ---
       escribirParrafo(doc, [
-        { texto: 'SEGUNDA: ', negrita: true },
+        { texto: 'SEGUNDA', negrita: true, subrayado: true },
+        { texto: ': ' },
         {
           texto:
-            'La cosa comodatada está en excelente estado de conservación, con las siguientes particularidades: ' +
-            'salón, sanitarios, herrajes, llaves, vidrios, carpintería, instalaciones eléctricas, de agua y demás accesorios.'
+            plantilla.segunda
         }
       ]);
       doc.moveDown(0.7);
 
       // --- CLÁUSULA TERCERA ---
       escribirParrafo(doc, [
-        { texto: 'TERCERA: ', negrita: true },
+        { texto: 'TERCERA', negrita: true, subrayado: true },
+        { texto: ': ' },
         {
           texto:
-            'El uso que deberá darse a la cosa comodatada es como uso comercial y se prohíbe darle un uso distinto, ' +
-            'estableciéndose como cláusula penal por su transgresión de $ 5000,00 por día, además de la rescisión ' +
-            'del Comodato por culpa del Comodatario, y por los daños y perjuicios.-'
+            plantilla.tercera
         }
       ]);
       doc.moveDown(0.7);
 
       // --- CLÁUSULA CUARTA ---
       escribirParrafo(doc, [
-        { texto: 'CUARTA: ', negrita: true },
+        { texto: 'CUARTA', negrita: true, subrayado: true },
+        { texto: ': ' },
         {
           texto:
             'Será obligación del Comodatario restituir la cosa comodatada en el mismo perfecto estado en que se entrega la unidad, ' +
@@ -194,7 +219,8 @@ function crearPdfComodato(datos) {
 
       // --- CLÁUSULA QUINTA ---
       escribirParrafo(doc, [
-        { texto: 'QUINTA: ', negrita: true },
+        { texto: 'QUINTA', negrita: true, subrayado: true },
+        { texto: ': ' },
         {
           texto:
             'El Comodatario se obliga al pago de los servicios tales como suministro de Electricidad (Calf).'
@@ -204,7 +230,8 @@ function crearPdfComodato(datos) {
 
       // --- CLÁUSULA SEXTA ---
       escribirParrafo(doc, [
-        { texto: 'SEXTA: ', negrita: true },
+        { texto: 'SEXTA', negrita: true, subrayado: true },
+        { texto: ': ' },
         { texto: 'El plazo de este Comodato será de ' },
         { texto: plazo_meses, negrita: true },
         { texto: ', desde ' },
@@ -217,7 +244,8 @@ function crearPdfComodato(datos) {
 
       // --- CLÁUSULA SÉPTIMA ---
       escribirParrafo(doc, [
-        { texto: 'SÉPTIMA: ', negrita: true },
+        { texto: 'SÉPTIMA', negrita: true, subrayado: true },
+        { texto: ': ' },
         { texto: 'Las partes constituyen domicilios especiales para todo trámite judicial o extrajudicial en: ' },
         { texto: `EL COMODANTE ${COMODANTE.nombre}`, negrita: true },
         { texto: ', DNI: ' },
@@ -236,7 +264,8 @@ function crearPdfComodato(datos) {
 
       // --- CLÁUSULA OCTAVA ---
       escribirParrafo(doc, [
-        { texto: 'OCTAVA: ', negrita: true },
+        { texto: 'OCTAVA', negrita: true, subrayado: true },
+        { texto: ': ' },
         {
           texto:
             'Para la sustanciación de cualquier cuestión judicial, las partes se someterán a los Tribunales Ordinarios ' +
@@ -267,6 +296,10 @@ function crearPdfComodato(datos) {
   });
 }
 
+const crearPdfComodato = (datos) => generarPdfComodato(datos, 'comercial');
+const crearPdfComodatoResidencial = (datos) => generarPdfComodato(datos, 'residencial');
+
 module.exports = {
-  crearPdfComodato
+  crearPdfComodato,
+  crearPdfComodatoResidencial
 };

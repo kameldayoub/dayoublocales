@@ -380,3 +380,122 @@ main form button[type="submit"]:active {
     font-size: 0.95rem;
   }
 }
+
+/* =========================================
+   NAVEGACIÓN ENTRE PLANTAS
+   ========================================= */
+.tabs-pisos {
+  display: flex;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 860px;
+}
+
+.tab-piso {
+  flex: 1 1 0;
+  padding: 0.8rem 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-marron);
+  background-color: #ecdcc7;
+  border: 2px solid var(--color-beige);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.tab-piso:hover,
+.tab-piso:focus-visible {
+  border-color: var(--color-terracota);
+  background-color: #f3e6d3;
+  outline: none;
+}
+
+.tab-piso.activo {
+  background-color: var(--color-bordo);
+  border-color: var(--color-bordo);
+  color: var(--color-texto-claro);
+}
+
+/* El atributo hidden no pisa display:flex, se refuerza */
+.plano-botones[hidden] {
+  display: none;
+}
+
+.local-btn small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.65em;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* Unidad clausurada: no se puede seleccionar */
+.local-btn:disabled,
+.local-btn:disabled:hover {
+  cursor: not-allowed;
+  color: rgba(48, 38, 34, 0.5);
+  border-color: var(--color-beige);
+  background: repeating-linear-gradient(135deg, #f1e6d3 0 8px, #e6d6bd 8px 16px);
+}
+
+.local-btn:disabled span,
+.local-btn:disabled:hover span {
+  background-color: #f1e6d3;
+}
+
+@media (max-width: 480px) {
+  .tab-piso {
+    font-size: 0.72rem;
+    padding: 0.7rem 0.4rem;
+  }
+
+  .local-btn small {
+    font-size: 0.55em;
+    letter-spacing: 0;
+  }
+}
+
+/* =========================================
+   TAMAÑO DEL PLANO (~25% más chico)
+   Para volver al tamaño anterior, borrá este bloque.
+   ========================================= */
+.plano-botones,
+.tabs-pisos {
+  max-width: 645px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.local-btn {
+  font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+}
+
+/* Evita que los 5 botones de las plantas 2 y 3 se salgan del plano */
+.local-btn {
+  min-width: 0;
+}
+
+.local-btn span {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .plano-botones[data-tipo="residencial"] .local-btn {
+    padding: 0.15rem;
+    letter-spacing: 0;
+  }
+
+  .plano-botones[data-tipo="residencial"] .local-btn span {
+    padding: 0.1rem 0.15rem;
+  }
+
+  .local-btn small {
+    font-size: 0.5em;
+  }
+}

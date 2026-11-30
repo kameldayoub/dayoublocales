@@ -27,6 +27,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Navegación entre plantas
+  const tabsPiso = document.querySelectorAll('.tab-piso');
+  const planos = document.querySelectorAll('.plano-botones');
+
+  tabsPiso.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabsPiso.forEach((t) => {
+        const activa = t === tab;
+        t.classList.toggle('activo', activa);
+        t.setAttribute('aria-selected', String(activa));
+      });
+      planos.forEach((p) => {
+        p.hidden = p.dataset.piso !== tab.dataset.piso;
+      });
+    });
+  });
+
   // 2. Envío al servidor (/api/desalojo/generar) y descarga del PDF
   formulario.addEventListener('submit', async (e) => {
     e.preventDefault();

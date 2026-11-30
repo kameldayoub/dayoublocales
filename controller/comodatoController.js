@@ -4,6 +4,7 @@ async function generarComodato(req, res) {
   try {
     const {
       local,
+      tipo,
       nombre,
       apellido,
       cuit,
@@ -47,7 +48,14 @@ async function generarComodato(req, res) {
     }
 
     // 2. Validar valores permitidos
-    const localesValidos = ['Local 1', 'Local 2', 'Local 3', 'Local 4','Local 9'];
+    // Planta 1 = comercial. Planta 2 = residencial (Local 6 al 9; el 5 está clausurado).
+    // Planta 3 (Local 10 al 14) está clausurada y no se acepta.
+    const LOCALES_POR_TIPO = {
+      comercial: ['Local 1', 'Local 2', 'Local 3', 'Local 4'],
+      residencial: ['Local 6', 'Local 7', 'Local 8', 'Local 9']
+    };
+    const tipoContrato = tipo === 'residencial' ? 'residencial' : 'comercial';
+    const localesValidos = LOCALES_POR_TIPO[tipoContrato];
     if (!localesValidos.includes(local)) {
       return res.status(400).json({ error: 'El local seleccionado no es válido.' });
     }
@@ -88,7 +96,17 @@ async function generarComodato(req, res) {
       plazo_meses_numero: Number(plazo_meses_numero) || 0
     };
 
-    const { pdfBuffer, nombreArchivo } = await comodatoService.crearPdfComodato(datosValidados);
+    const crearPdf = tipoContrato === 'residencial'
+      ? comodatoService.crearPdfComodatoResidencial
+      : comodatoService.crearPdfComodato;
+
+    if (typeof crearPdf !== 'function') {
+      return res.status(501).json({
+        error: 'El comodato para departamentos todavía no está disponible.'
+      });
+    }
+
+    const { pdfBuffer, nombreArchivo } = await crearPdf(datosValidados);
 
     // 5. Devolver el PDF listo para descargar
     res.setHeader('Content-Type', 'application/pdf');
