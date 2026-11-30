@@ -40,7 +40,7 @@ async function generarDesalojo(req, res) {
     }
 
     // 2. Validar valores permitidos
-    const localesValidos = ['Local 1', 'Local 2', 'Local 3', 'Local 4'];
+const localesValidos = ['Local 1', 'Local 2', 'Local 3', 'Local 4', 'Local 9'];
     if (!localesValidos.includes(local)) {
       return res.status(400).json({ error: 'El local seleccionado no es válido.' });
     }
