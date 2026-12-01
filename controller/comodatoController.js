@@ -51,8 +51,8 @@ async function generarComodato(req, res) {
     // Planta 1 = comercial. Planta 2 = residencial (Local 6 al 9; el 5 está clausurado).
     // Planta 3 (Local 10 al 14) está clausurada y no se acepta.
     const LOCALES_POR_TIPO = {
-      comercial: ['Local 1', 'Local 2', 'Local 3', 'Local 4'],
-      residencial: ['Local 6', 'Local 7', 'Local 8', 'Local 9']
+      comercial: ['Local 8', 'Local 2', 'Local 9', 'Local 4'],
+      residencial: ['Local 1', 'Local 2', 'Local 3', 'Local 4','Local 5']
     };
     const tipoContrato = tipo === 'residencial' ? 'residencial' : 'comercial';
     const localesValidos = LOCALES_POR_TIPO[tipoContrato];
