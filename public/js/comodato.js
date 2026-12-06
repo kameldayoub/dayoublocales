@@ -138,6 +138,10 @@ formulario.addEventListener("submit", async (e) => {
     enlace.remove();
 
     window.URL.revokeObjectURL(urlDescarga);
+
+    if (respuesta.headers.get("X-Guardado") === "no") {
+      alert("El PDF se generó, pero no se pudo guardar en la base de datos. Avisá para revisarlo.");
+    }
   } catch (error) {
     alert(error.message);
   } finally {

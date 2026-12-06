@@ -81,6 +81,16 @@ async function generarDesalojo(req, res) {
     const { pdfBuffer, nombreArchivo } =
       await desalojoService.crearPdfDesalojo(datosValidados);
 
+    // Guardar el contrato en la base de datos. Si falla, igual se entrega el PDF.
+    let guardado = true;
+    try {
+      await desalojoService.guardarDesalojo(datosValidados, pdfBuffer, nombreArchivo);
+    } catch (errorDb) {
+      guardado = false;
+      console.error("No se pudo guardar el desalojo en la base de datos:", errorDb);
+    }
+    res.setHeader("X-Guardado", guardado ? "si" : "no");
+
     // 4. Enviar PDF para descarga
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(

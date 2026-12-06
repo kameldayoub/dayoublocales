@@ -1,4 +1,7 @@
+
 const PDFDocument = require('pdfkit/js/pdfkit.standalone.js');
+const { getSupabase } = require('./supabaseClient');
+const { subirPdf, borrarPdf } = require('./pdfStorage');
 
 const COMODANTE = {
   nombre: 'MOUNZER DAYOUB',
@@ -229,6 +232,23 @@ function crearPdfDesalojo(datos) {
         align: 'center'
       });
 
+      doc.font('Times-Bold').fontSize(10);
+      doc.text(rolComodatario, xCentrado, yFirma + 16, {
+        width: anchoFirma,
+        align: 'center'
+      });
+
+      doc.font('Times-Roman').fontSize(9.5);
+      doc.text(nombreComodatario, xCentrado, yFirma + 30, {
+        width: anchoFirma,
+        align: 'center'
+      });
+
+      doc.font('Times-Roman').fontSize(9.5);
+      doc.text(`CUIT: ${cuit}`, xCentrado, yFirma + 44, {
+        width: anchoFirma,
+        align: 'center'
+      });
 
       doc.end();
     } catch (error) {
@@ -237,6 +257,37 @@ function crearPdfDesalojo(datos) {
   });
 }
 
+// Guarda el comodato de desocupación en la base de datos (tabla "desalojos") junto con su PDF.
+async function guardarDesalojo(datos, pdfBuffer, nombreArchivo) {
+  const ruta = await subirPdf('desalojos', nombreArchivo, pdfBuffer);
+
+  const { data, error } = await getSupabase()
+    .from('desalojos')
+    .insert({
+      local: datos.local,
+      nombre: datos.nombre,
+      apellido: datos.apellido,
+      cuit: datos.cuit,
+      genero: datos.genero,
+      ciudad_comodatario: datos.ciudad_comodatario,
+      calle_comodatario: datos.calle_comodatario,
+      numero_comodatario: datos.numero_comodatario,
+      calle_inmueble: datos.calle_inmueble,
+      numero_inmueble: datos.numero_inmueble,
+      nombre_archivo: nombreArchivo,
+      pdf_path: ruta
+    })
+    .select('id')
+    .single();
+
+  if (error) {
+    await borrarPdf(ruta);
+    throw error;
+  }
+  return data;
+}
+
 module.exports = {
-  crearPdfDesalojo
+  crearPdfDesalojo,
+  guardarDesalojo
 };

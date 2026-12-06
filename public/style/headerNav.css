@@ -1,0 +1,44 @@
+/* =========================================
+   BOTÓN DEL HEADER (a la derecha)
+   Se carga al final: no cambia el diseño actual del header.
+   ========================================= */
+
+/* Solo da referencia de posición si el header todavía no tiene una */
+:where(header) {
+  position: relative;
+}
+
+.header-boton {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--color-texto-claro);
+  background-color: var(--color-bordo);
+  border: 1.5px solid var(--color-beige);
+  border-radius: var(--radius);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.header-boton:hover,
+.header-boton:focus-visible {
+  background-color: var(--color-terracota);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .header-boton {
+    right: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+  }
+}

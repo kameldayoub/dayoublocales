@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contratos | Dayoub Locales</title>
+
+    <!-- Fuentes: Cinzel, Lora y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Logo en la pestaña del navegador -->
+    <link rel="icon" href="img/DayoubLogo.png" type="image/png">
+
+    <!-- Tus fuentes y archivos CSS -->
+    <link rel="stylesheet" href="style/default.css">
+    <link rel="stylesheet" href="style/comodatoMain.css">
+    <link rel="stylesheet" href="style/gestion.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="img/DayoubLogoTexto.png" alt="DayoubLocales">
+            </a>
+        </div>
+    </header>
+    <main>
+        <h1>Contratos por local</h1>
+
+        <section class="tarjeta-gestion">
+            <!-- ACCESO CON CLAVE -->
+            <div class="acceso" id="accesoBox" hidden>
+                <label for="clave">Clave de acceso:</label>
+                <input type="password" id="clave" autocomplete="current-password">
+                <button type="button" id="btnAcceso">Ingresar</button>
+                <p class="error-local" id="errorAcceso" hidden></p>
+            </div>
+
+            <div id="contenido" hidden>
+                <h2>Elegir Local</h2>
+            <p class="instruccion-locales">Elegí la planta y hacé clic sobre una unidad del plano para seleccionarla:</p>
+
+            <input type="hidden" id="local" name="local" value="">
+
+            <section class="seccionLocales" role="radiogroup" aria-label="Plano de locales">
+                <nav class="tabs-pisos" role="tablist" aria-label="Plantas del edificio">
+                    <button type="button" class="tab-piso activo" role="tab" aria-selected="true" data-piso="1">Planta 1</button>
+                    <button type="button" class="tab-piso" role="tab" aria-selected="false" data-piso="2">Planta 2</button>
+                    <button type="button" class="tab-piso" role="tab" aria-selected="false" data-piso="3">Planta 3</button>
+                </nav>
+                <div class="plano-botones" data-piso="1" data-tipo="comercial">
+                    <button type="button" class="local-opcion local-btn" data-local="Local 8" role="radio" aria-checked="false">
+                        <span>Local 8</span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn local-doble" data-local="Local 2" role="radio" aria-checked="false">
+                        <span>Local 2</span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 9" role="radio" aria-checked="false">
+                        <span>Local 9</span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn local-esquina" data-local="Local 4" role="radio" aria-checked="false">
+                        <span>Local 4</span>
+                    </button>
+                </div>
+                <div class="plano-botones" data-piso="2" data-tipo="residencial" hidden>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 1" role="radio" aria-checked="false">
+                        <span>Local 1</span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 2" role="radio" aria-checked="false">
+                        <span>Local 2</span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 3" role="radio" aria-checked="false">
+                        <span>Local 3</span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 4" role="radio" aria-checked="false">
+                        <span>Local 4</span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 5" role="radio" aria-checked="false" disabled aria-disabled="true">
+                        <span>Local 5<small>Clausurado</small></span>
+                    </button>
+                </div>
+                <div class="plano-botones" data-piso="3" data-tipo="residencial" hidden>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 1" role="radio" aria-checked="false" disabled aria-disabled="true">
+                        <span>Local 1<small>Clausurado</small></span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 2" role="radio" aria-checked="false" disabled aria-disabled="true">
+                        <span>Local 2<small>Clausurado</small></span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 3" role="radio" aria-checked="false" disabled aria-disabled="true">
+                        <span>Local 3<small>Clausurado</small></span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 4" role="radio" aria-checked="false" disabled aria-disabled="true">
+                        <span>Local 4<small>Clausurado</small></span>
+                    </button>
+                    <button type="button" class="local-opcion local-btn" data-local="Local 5" role="radio" aria-checked="false" disabled aria-disabled="true">
+                        <span>Local 5<small>Clausurado</small></span>
+                    </button>
+                </div>
+
+                <p class="estado-local">
+                    Seleccionado: <strong id="textoLocalSeleccionado">Ninguno</strong>
+                </p>
+                <p class="error-local" id="errorLocal" hidden>
+                    Por favor, seleccioná una unidad del plano antes de continuar.
+                </p>
+            </section>
+
+                <h2>Contratos</h2>
+                <div class="resultado" id="resultado">
+                    <p class="sin-datos">Seleccioná un local del plano para ver sus contratos.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <section>
+                <h2>Dayoub Locales</h2>
+                <p>Breve descripción del negocio o proyecto.</p>
+            </section>
+
+            <nav aria-label="Navegación principal del pie de página">
+                <h2>Navegación</h2>
+                <ul>
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/locales">Locales</a></li>
+                    <li><a href="/nosotros">Nosotros</a></li>
+                    <li><a href="/contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2>Contacto</h2>
+                <address>
+                    <p>Calle Ejemplo 123</p>
+                    <p><a href="tel:+5492990000000">+54 9 299 000 0000</a></p>
+                    <p><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
+                </address>
+            </section>
+
+        </div>
+
+        <div>
+            <small>© 2026 Nombre de la marca. Todos los derechos reservados.</small>
+            <nav aria-label="Enlaces legales">
+                <ul>
+                    <li><a href="/privacidad">Política de privacidad</a></li>
+                    <li><a href="/terminos">Términos y condiciones</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/plano.js"></script>
+    <script src="js/contratos.js"></script>
+</body>
+
+</html>

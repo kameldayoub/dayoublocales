@@ -1,4 +1,6 @@
 const PDFDocument = require('pdfkit/js/pdfkit.standalone.js');
+const { getSupabase } = require('./supabaseClient');
+const { subirPdf, borrarPdf } = require('./pdfStorage');
 
 // Datos fijos del Comodante y del inmueble
 const COMODANTE = {
@@ -299,7 +301,43 @@ function generarPdfComodato(datos, tipo) {
 const crearPdfComodato = (datos) => generarPdfComodato(datos, 'comercial');
 const crearPdfComodatoResidencial = (datos) => generarPdfComodato(datos, 'residencial');
 
+// Guarda el comodato en la base de datos (tabla "comodatos") junto con su PDF.
+// "datos" es lo mismo que se usó para el PDF, más "tipo": 'comercial' o 'residencial'.
+async function guardarComodato(datos, pdfBuffer, nombreArchivo) {
+  const ruta = await subirPdf('comodatos', nombreArchivo, pdfBuffer);
+
+  const { data, error } = await getSupabase()
+    .from('comodatos')
+    .insert({
+      local: datos.local,
+      tipo: datos.tipo || 'comercial',
+      nombre: datos.nombre,
+      apellido: datos.apellido,
+      cuit: datos.cuit,
+      genero: datos.genero,
+      ciudad_comodatario: datos.ciudad_comodatario,
+      calle_comodatario: datos.calle_comodatario,
+      numero_comodatario: datos.numero_comodatario,
+      calle_inmueble: datos.calle_inmueble,
+      numero_inmueble: datos.numero_inmueble,
+      fecha_inicio: datos.fecha_inicio,
+      fecha_fin: datos.fecha_fin,
+      plazo_meses: datos.plazo_meses,
+      nombre_archivo: nombreArchivo,
+      pdf_path: ruta
+    })
+    .select('id')
+    .single();
+
+  if (error) {
+    await borrarPdf(ruta);
+    throw error;
+  }
+  return data;
+}
+
 module.exports = {
   crearPdfComodato,
-  crearPdfComodatoResidencial
+  crearPdfComodatoResidencial,
+  guardarComodato
 };

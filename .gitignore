@@ -1,2 +1,11 @@
 node_modules
 .env
+# sup pass Escue%l@103%
+
+# mira queiro agregar una base de datos en supabase, quiero agregar tambein estas funciones:
+
+# 1. correos de dontacto, es decir completar un formulario de contacto para lo que quieran alquilar lcales, se mostrara la mismo grafico para la seleccion de los locales, si queire llevar una amscota o no, si va a vivir solo o en compañia, su nombre apellido, dni y cuil. Esto sera enviado a un correo que es dayoulocales@gmail.com, y sera guardado en la base de datos. La estructura del mail sera que en asunto sea alquiler de local NUM, en la descripcion los datos que te dije, mas una descripcion que escribira el mismo en un textbox en la apgina tambien.
+# 2. cada comodato y y contrato de desalojo sera guardado en la base de datos, una ves se cree su pdf.
+# 3.un apartado en la pagina principal para ver todos los contratos activos por cada uno de los locales que esten alquilados, es decir que una vez entrada podras seleccionar en el mismo grafico que se usaba para selccionar el local a alquilar sol oque esta vez una bes eleccionadom, debajo del mismo haya un apartado donde diga contratos, y se consultada a la base de datos si ese local estara ocupado , si es asi  mostrara el contrato de comodato del mismo y el desocupacion. podesmo hacerlo.
+
+# Entonce
