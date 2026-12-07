@@ -5,11 +5,11 @@ const hash = (texto) => crypto.createHash('sha256').update(String(texto)).digest
 
 // Los contratos tienen datos personales: se piden con una clave (variable ADMIN_PASSWORD).
 function verificarClave(req, res, next) {
-  const esperada = process.env.ADMIN_PASSWORD;
+  const esperada = (process.env.ADMIN_PASSWORD || '').trim();
   if (!esperada) {
     return res.status(500).json({ error: 'El acceso a contratos no está configurado en el servidor.' });
   }
-  const recibida = req.get('x-admin-key') || '';
+  const recibida = (req.get('x-admin-key') || '').trim();
   if (!crypto.timingSafeEqual(hash(recibida), hash(esperada))) {
     return res.status(401).json({ error: 'Clave incorrecta.' });
   }
