@@ -1,63 +1,33 @@
-const { getSupabase } = require('./supabaseClient');
-const { linkFirmado } = require('./pdfStorage');
+const crypto = require('crypto');
+const contratosService = require('../services/contratosService');
 
-function hoyArgentina() {
-  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
-}
+const hash = (texto) => crypto.createHash('sha256').update(String(texto)).digest();
 
-function soloDigitos(valor) {
-  return String(valor || '').replace(/\D/g, '');
-}
-
-// Agrega un link temporal al PDF y saca la ruta interna
-async function conLink(fila) {
-  const { pdf_path: ruta, ...resto } = fila;
-  return { ...resto, pdf_url: await linkFirmado(ruta) };
-}
-
-// Busca el comodato vigente y el desalojo asociado de una unidad
-async function buscarPorLocal(local) {
-  const supabase = getSupabase();
-
-  const [{ data: comodatos, error }, { data: desalojos, error: errorDesalojo }] = await Promise.all([
-    supabase
-      .from('comodatos')
-      .select('*')
-      .eq('local', local)
-      .gte('fecha_fin', hoyArgentina())
-      .order('fecha_inicio', { ascending: false })
-      .limit(1),
-    supabase
-      .from('desalojos')
-      .select('*')
-      .eq('local', local)
-      .order('created_at', { ascending: false })
-      .limit(5)
-  ]);
-
-  if (error) throw error;
-  if (errorDesalojo) throw errorDesalojo;
-
-  if (!comodatos.length) {
-    return {
-      local,
-      estado: 'libre',
-      comodato: null,
-      desalojo: desalojos.length ? await conLink(desalojos[0]) : null
-    };
+// Los contratos tienen datos personales: se piden con una clave (variable ADMIN_PASSWORD).
+function verificarClave(req, res, next) {
+  const esperada = (process.env.ADMIN_PASSWORD || '').trim();
+  if (!esperada) {
+    return res.status(500).json({ error: 'El acceso a contratos no está configurado en el servidor.' });
   }
-
-  const comodato = comodatos[0];
-  const cuitComodato = soloDigitos(comodato.cuit);
-  const desalojoCoincidente =
-    desalojos.find((d) => soloDigitos(d.cuit) === cuitComodato) || desalojos[0] || null;
-
-  return {
-    local,
-    estado: 'ocupado',
-    comodato: await conLink(comodato),
-    desalojo: desalojoCoincidente ? await conLink(desalojoCoincidente) : null
-  };
+  const recibida = (req.get('x-admin-key') || '').trim();
+  if (!crypto.timingSafeEqual(hash(recibida), hash(esperada))) {
+    return res.status(401).json({ error: 'Clave incorrecta.' });
+  }
+  next();
 }
 
-module.exports = { buscarPorLocal };
+async function contratosPorLocal(req, res) {
+  try {
+    const local = String(req.params.local || '').trim();
+    if (!/^(Local|Departamento) \d{1,2}$/.test(local)) {
+      return res.status(400).json({ error: 'Local no válido.' });
+    }
+    res.set('Cache-Control', 'no-store');
+    return res.json(await contratosService.buscarPorLocal(local));
+  } catch (error) {
+    console.error('Error en contratosController:', error);
+    return res.status(500).json({ error: 'No se pudieron consultar los contratos.' });
+  }
+}
+
+module.exports = { verificarClave, contratosPorLocal };
