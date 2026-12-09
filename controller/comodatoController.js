@@ -1,10 +1,10 @@
 const comodatoService = require('../services/comodatoService');
+const unidades = require('../services/unidades');
 
 async function generarComodato(req, res) {
   try {
     const {
       local,
-      tipo,
       nombre,
       apellido,
       cuit,
@@ -48,17 +48,11 @@ async function generarComodato(req, res) {
     }
 
     // 2. Validar valores permitidos
-    // Planta 1 = comercial. Planta 2 = residencial (Local 6 al 9; el 5 está clausurado).
-    // Planta 3 (Local 10 al 14) está clausurada y no se acepta.
-    const LOCALES_POR_TIPO = {
-      comercial: ['Local 1', 'Local 2', 'Local 3', 'Local 4', 'Local 9'],
-      residencial: ['Local 6', 'Local 7', 'Local 8', 'Local 9']
-    };
-    const tipoContrato = tipo === 'residencial' ? 'residencial' : 'comercial';
-    const localesValidos = LOCALES_POR_TIPO[tipoContrato];
-    if (!localesValidos.includes(local)) {
-      return res.status(400).json({ error: 'El local seleccionado no es válido.' });
+    // La unidad (Local o Departamento) define el tipo de contrato. Ver services/unidades.js
+    if (!unidades.TODAS.includes(local)) {
+      return res.status(400).json({ error: 'El local o departamento seleccionado no es válido.' });
     }
+    const tipoContrato = unidades.tipoDe(local);
 
     if (genero !== 'Hombre' && genero !== 'Mujer') {
       return res.status(400).json({ error: 'El género debe ser Hombre o Mujer.' });

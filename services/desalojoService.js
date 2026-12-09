@@ -18,9 +18,10 @@ function limpiarNumero(texto) {
   return String(texto).trim().replace(/^(n[°ºo.]?\s*|#\s*)/i, '');
 }
 
+// Convierte "Local 4" -> "Local (4)" y "Departamento 3" -> "Departamento (3)"
 function formatearLocal(local) {
-  const match = local.match(/\d+/);
-  return match ? `Local (${match[0]})` : local;
+  const match = local.match(/^(.*?)\s*(\d+)\s*$/);
+  return match ? `${match[1] || 'Local'} (${match[2]})` : local;
 }
 
 // Con { relleno: true } completa el último renglón con guiones hasta el margen derecho.

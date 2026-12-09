@@ -19,7 +19,7 @@ function verificarClave(req, res, next) {
 async function contratosPorLocal(req, res) {
   try {
     const local = String(req.params.local || '').trim();
-    if (!/^Local \d{1,2}$/.test(local)) {
+    if (!/^(Local|Departamento) \d{1,2}$/.test(local)) {
       return res.status(400).json({ error: 'Local no válido.' });
     }
     res.set('Cache-Control', 'no-store');

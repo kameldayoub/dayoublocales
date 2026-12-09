@@ -1,7 +1,7 @@
 const contactoService = require('../services/contactoService');
 
-// Planta 1: Local 1 al 4. Planta 2: Local 6 al 9. El 5 y la Planta 3 están clausurados.
-const LOCALES_VALIDOS = ['Local 1', 'Local 2', 'Local 3', 'Local 4', 'Local 6', 'Local 7', 'Local 8', 'Local 9'];
+// Locales y departamentos habilitados: ver services/unidades.js
+const { TODAS: LOCALES_VALIDOS } = require('../services/unidades');
 
 function limpiar(valor, max) {
   return String(valor ?? '').trim().slice(0, max);
@@ -23,7 +23,7 @@ async function enviarContacto(req, res) {
     const cuilNumeros = limpiar(b.cuil, 20).replace(/[-.\s]/g, '');
 
     if (!LOCALES_VALIDOS.includes(local)) {
-      return res.status(400).json({ error: 'El local seleccionado no es válido.' });
+      return res.status(400).json({ error: 'El local o departamento seleccionado no es válido.' });
     }
     if (b.mascota !== 'si' && b.mascota !== 'no') {
       return res.status(400).json({ error: 'Indicá si va a tener mascota.' });

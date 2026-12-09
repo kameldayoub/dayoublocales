@@ -1,4 +1,5 @@
 const desalojoService = require("../services/desalojoService");
+const unidades = require("../services/unidades");
 
 async function generarDesalojo(req, res) {
   try {
@@ -40,22 +41,11 @@ async function generarDesalojo(req, res) {
     }
 
     // 2. Validar valores permitidos
-    // Planta 1: Local 1 al 4. Planta 2: Local 6 al 9 (el 5 está clausurado).
-    // Planta 3 (Local 10 al 14) está clausurada y no se acepta.
-    const localesValidos = [
-      "Local 1",
-      "Local 2",
-      "Local 3",
-      "Local 4",
-      "Local 6",
-      "Local 7",
-      "Local 8",
-      "Local 9",
-    ];
-    if (!localesValidos.includes(local)) {
+    // Locales y departamentos habilitados: ver services/unidades.js
+    if (!unidades.TODAS.includes(local)) {
       return res
         .status(400)
-        .json({ error: "El local seleccionado no es válido." });
+        .json({ error: "El local o departamento seleccionado no es válido." });
     }
 
     if (genero !== "Hombre" && genero !== "Mujer") {
