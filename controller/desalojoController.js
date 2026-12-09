@@ -68,13 +68,19 @@ async function generarDesalojo(req, res) {
       numero_inmueble: String(numero_inmueble).trim(),
     };
 
+    const tipoContrato = unidades.tipoDe(datosValidados.local);
+
     const { pdfBuffer, nombreArchivo } =
       await desalojoService.crearPdfDesalojo(datosValidados);
 
     // Guardar el contrato en la base de datos. Si falla, igual se entrega el PDF.
     let guardado = true;
     try {
-      await desalojoService.guardarDesalojo(datosValidados, pdfBuffer, nombreArchivo);
+      await desalojoService.guardarDesalojo(
+        { ...datosValidados, tipo: tipoContrato },
+        pdfBuffer,
+        nombreArchivo,
+      );
     } catch (errorDb) {
       guardado = false;
       console.error("No se pudo guardar el desalojo en la base de datos:", errorDb);

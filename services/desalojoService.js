@@ -1,4 +1,3 @@
-
 const PDFDocument = require('pdfkit/js/pdfkit.standalone.js');
 const { getSupabase } = require('./supabaseClient');
 const { subirPdf, borrarPdf } = require('./pdfStorage');
@@ -266,6 +265,7 @@ async function guardarDesalojo(datos, pdfBuffer, nombreArchivo) {
     .from('desalojos')
     .insert({
       local: datos.local,
+      tipo: datos.tipo || (String(datos.local).startsWith('Departamento') ? 'residencial' : 'comercial'),
       nombre: datos.nombre,
       apellido: datos.apellido,
       cuit: datos.cuit,

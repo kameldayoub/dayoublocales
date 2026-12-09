@@ -34,12 +34,12 @@
     <main>
         <h1>Crear Comodato de un local</h1>
 
-        <form id="formComodato" action="/comodato" method="POST">
+        <form action="/comodato" method="POST">
             <!-- 1. PLANO DE LOCALES -->
             <h2>Elegir Local</h2>
             <p class="instruccion-locales">Elegí la planta y hacé clic sobre una unidad del plano para seleccionarla:</p>
 
-            <input type="hidden" id="local" name="local" value="" required>
+            <input type="hidden" id="local" name="local" value="">
 
             <section class="seccionLocales" role="radiogroup" aria-label="Plano de locales">
                 <nav class="tabs-pisos" role="tablist" aria-label="Plantas del edificio">
@@ -193,7 +193,7 @@
             <div class="campo">
                 <label for="plazo_meses">Duración calculada en meses:</label>
                 <input type="text" id="plazo_meses" name="plazo_meses"
-                    placeholder="Se calcula automáticamente al elegir las fechas" readonly required>
+                    placeholder="Se calcula automáticamente al elegir las fechas" readonly>
                 <input type="hidden" id="plazo_meses_numero" name="plazo_meses_numero" value="">
                 <p class="error-local" id="errorFechas" hidden>
                     La fecha de finalización debe ser posterior a la fecha de inicio.
