@@ -4,246 +4,312 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dayoub Locales</title>
-
-    <!-- Fuentes: Cinzel, Lora y Montserrat -->
+    <meta name="theme-color" content="#3b211b">
+    <meta name="description" content="Dayoub Locales: gestión de locales, contratos y consultas.">
+    <title>Crear comodato | Dayoub Locales</title>
+    <link rel="icon" href="img/DayoubLogo.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap"
         rel="stylesheet">
-
-    <!-- Logo en la pestaña del navegador -->
-    <link rel="icon" href="img/DayoubLogo.png" type="image/png">
-
-    <!-- Tus fuentes y archivos CSS -->
     <link rel="stylesheet" href="style/default.css">
-    <link rel="stylesheet" href="style/comodatoMain.css">
     <link rel="stylesheet" href="style/headerNav.css">
+    <link rel="stylesheet" href="style/indexMain.css">
+
+    
+    <link rel="stylesheet" href="style/comodatoMain.css">
+    <link rel="stylesheet" href="style/planoLocales.css">
+    <link rel="stylesheet" href="style/interiorPages.css">
 </head>
 
-<body>
-    <header>
-        <div class="header-logo">
-            <a href="index.html">
-                <img src="img/DayoubLogoTexto.png" alt="DayoubLocales">
+<body class="pagina-interior">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="header-logo" href="index.html" aria-label="Dayoub Locales, inicio">
+                <img src="img/DayoubLogoTexto.webp" alt="Dayoub Locales">
+            </a>
+            <nav class="header-nav" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <!-- <a href="/locales">Locales</a> -->
+                <!-- <a href="/nosotros">Nosotros</a> -->
+                <a href="contacto.html">Contacto</a>
+            </nav>
+            <a href="contratos.html" class="header-boton">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 2.8h8l4.5 4.5v13.9H6zM14 2.8v4.8h4.5M9 12h6M9 16h6" />
+                </svg>
+                <span>Contratos activos</span>
             </a>
         </div>
-        <a href="contratos.html" class="header-boton">Contratos activos</a>
     </header>
-    <main>
-        <h1>Crear Comodato de un local</h1>
 
-        <form action="/comodato" method="POST">
-            <!-- 1. PLANO DE LOCALES -->
-            <h2>Elegir Local</h2>
-            <p class="instruccion-locales">Elegí la planta y hacé clic sobre una unidad del plano para seleccionarla:</p>
+    <main class="home-hero main-comodato main-formulario">
+        <div class="hero-sun" aria-hidden="true"></div>
+        <div class="hero-leaves hero-leaves-left" aria-hidden="true">
+            <svg viewBox="0 0 230 430" preserveAspectRatio="xMidYMid meet">
+                <path class="branch" d="M-20 415C58 322 75 218 158 20" />
+                <path class="leaf" d="M60 285C8 279-5 235 8 190c43 17 67 48 52 95Z" />
+                <path class="leaf" d="M91 224C52 177 67 130 111 99c21 46 17 91-20 125Z" />
+                <path class="leaf" d="M119 159C106 103 137 65 190 52c1 53-23 91-71 107Z" />
+                <path class="leaf" d="M36 345C-12 360-44 333-56 284c48 2 82 22 92 61Z" />
+            </svg>
+        </div>
+        <div class="hero-plant" aria-hidden="true">
+            <img src="img/maceta-realista.webp" alt="">
+        </div>
 
-            <input type="hidden" id="local" name="local" value="">
+        <section class="hero-content" aria-labelledby="hero-title">
+            <h1 class="titulo-pagina">Crear comodato de un local</h1>
+            <form action="/desalojo" method="POST">
+                <!-- 1. PLANO DE LOCALES -->
+                <h2>Elegir Local</h2>
+                <p class="instruccion-locales">Elegí la planta y hacé clic sobre una unidad del plano para
+                    seleccionarla:</p>
 
-            <section class="seccionLocales" role="radiogroup" aria-label="Plano de locales">
-                <nav class="tabs-pisos" role="tablist" aria-label="Plantas del edificio">
-                    <button type="button" class="tab-piso activo" role="tab" aria-selected="true" data-piso="1">Planta 1</button>
-                    <button type="button" class="tab-piso" role="tab" aria-selected="false" data-piso="2">Planta 2</button>
-                    <button type="button" class="tab-piso" role="tab" aria-selected="false" data-piso="3">Planta 3</button>
-                </nav>
-                <div class="plano-botones" data-piso="1" data-tipo="comercial">
-                    <button type="button" class="local-opcion local-btn" data-local="Local 8" role="radio" aria-checked="false">
-                        <span>Local 8</span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn local-doble" data-local="Local 2" role="radio" aria-checked="false">
-                        <span>Local 2</span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Local 9" role="radio" aria-checked="false">
-                        <span>Local 9</span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn local-esquina" data-local="Local 4" role="radio" aria-checked="false">
-                        <span>Local 4</span>
-                    </button>
+                <input type="hidden" id="local" name="local" value="">
+
+
+                <section class="seccionLocales" role="radiogroup" aria-label="Plano de locales">
+                    <nav class="tabs-pisos" role="tablist" aria-label="Plantas del edificio">
+                        <button type="button" class="tab-piso activo" role="tab" aria-selected="true"
+                            data-piso="1">Planta 1</button>
+                        <button type="button" class="tab-piso" role="tab" aria-selected="false" data-piso="2">Planta
+                            2</button>
+                        <button type="button" class="tab-piso" role="tab" aria-selected="false" data-piso="3">Planta
+                            3</button>
+                    </nav>
+                    <div class="plano-botones" data-piso="1" data-tipo="comercial">
+                        <button type="button" class="local-opcion local-btn" data-local="Local 8"
+                            data-estado="disponible" role="radio" aria-checked="false">
+                            <span>Local 8</span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn local-doble" data-local="Local 2"
+                            data-estado="ocupado" role="radio" aria-checked="false">
+                            <span>Local 2</span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn" data-local="Local 9"
+                            data-estado="mantenimiento" role="radio" aria-checked="false">
+                            <span>Local 9</span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn local-esquina" data-local="Local 4"
+                            data-estado="disponible" role="radio" aria-checked="false">
+                            <span>Local 4</span>
+                        </button>
+                    </div>
+                    <div class="plano-botones" data-piso="2" data-tipo="residencial" hidden>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 1" data-estado="disponible" role="radio"
+                            aria-checked="false">
+                            <span>Departamento 1</span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 2" data-estado="disponible" role="radio"
+                            aria-checked="false">
+                            <span>Departamento 2</span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 3" data-estado="disponible" role="radio"
+                            aria-checked="false">
+                            <span>Departamento 3</span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 4" data-estado="disponible" role="radio"
+                            aria-checked="false">
+                            <span>Departamento 4</span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 5" data-estado="mantenimiento" role="radio"
+                            aria-checked="false" disabled aria-disabled="true">
+                            <span>Departamento 5<small>Clausurado</small></span>
+                        </button>
+                    </div>
+                    <div class="plano-botones" data-piso="3" data-tipo="residencial" hidden>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 6" data-estado="mantenimiento" role="radio"
+                            aria-checked="false" disabled aria-disabled="true">
+                            <span>Departamento 6<small>Clausurado</small></span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 7" data-estado="mantenimiento" role="radio"
+                            aria-checked="false" disabled aria-disabled="true">
+                            <span>Departamento 7<small>Clausurado</small></span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 8" data-estado="mantenimiento" role="radio"
+                            aria-checked="false" disabled aria-disabled="true">
+                            <span>Departamento 8<small>Clausurado</small></span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 9" data-estado="mantenimiento" role="radio"
+                            aria-checked="false" disabled aria-disabled="true">
+                            <span>Departamento 9<small>Clausurado</small></span>
+                        </button>
+                        <button type="button" class="local-opcion local-btn" data-local="Departamento 10" data-estado="mantenimiento" role="radio"
+                            aria-checked="false" disabled aria-disabled="true">
+                            <span>Departamento 10<small>Clausurado</small></span>
+                        </button>
+                    </div>
+
+                    <div class="leyenda-estados" aria-label="Estados de los locales">
+                        <span class="leyenda-item"><span class="leyenda-muestra disponible"
+                                aria-hidden="true"></span>Disponible</span>
+                        <span class="leyenda-item"><span class="leyenda-muestra ocupado"
+                                aria-hidden="true"></span>Ocupado</span>
+                        <span class="leyenda-item"><span class="leyenda-muestra mantenimiento"
+                                aria-hidden="true"></span>En mantenimiento</span>
+                    </div>
+
+                    <p class="estado-local">
+                        Seleccionado: <strong id="textoLocalSeleccionado">Ninguno</strong>
+                    </p>
+                    <p class="error-local" id="errorLocal" hidden>
+                        Por favor, seleccioná una unidad del plano antes de continuar.
+                    </p>
+                </section>
+
+                <!-- 2. DATOS DEL COMODATARIO -->
+                <h2>Datos del Comodatario</h2>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: María de los Ángeles" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="apellido">Apellido:</label>
+                        <input type="text" id="apellido" name="apellido" placeholder="Ej: Camacho" required>
+                    </div>
                 </div>
-                <div class="plano-botones" data-piso="2" data-tipo="residencial" hidden>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 1" role="radio" aria-checked="false">
-                        <span>Departamento 1</span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 2" role="radio" aria-checked="false">
-                        <span>Departamento 2</span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 3" role="radio" aria-checked="false">
-                        <span>Departamento 3</span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 4" role="radio" aria-checked="false">
-                        <span>Departamento 4</span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 5" role="radio" aria-checked="false" disabled aria-disabled="true">
-                        <span>Departamento 5<small>Clausurado</small></span>
-                    </button>
-                </div>
-                <div class="plano-botones" data-piso="3" data-tipo="residencial" hidden>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 6" role="radio" aria-checked="false" disabled aria-disabled="true">
-                        <span>Departamento 6<small>Clausurado</small></span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 7" role="radio" aria-checked="false" disabled aria-disabled="true">
-                        <span>Departamento 7<small>Clausurado</small></span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 8" role="radio" aria-checked="false" disabled aria-disabled="true">
-                        <span>Departamento 8<small>Clausurado</small></span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 9" role="radio" aria-checked="false" disabled aria-disabled="true">
-                        <span>Departamento 9<small>Clausurado</small></span>
-                    </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 10" role="radio" aria-checked="false" disabled aria-disabled="true">
-                        <span>Departamento 10<small>Clausurado</small></span>
-                    </button>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="cuit">CUIT:</label>
+                        <input type="text" id="cuit" name="cuit" inputmode="numeric" pattern="[0-9]{2}-?[0-9]{8}-?[0-9]" title="11 dígitos, con o sin guiones" placeholder="Ej: 27-32986616-0" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="ciudad_comodatario">Ciudad / Provincia:</label>
+                        <input type="text" id="ciudad_comodatario" name="ciudad_comodatario" placeholder="Ej: Neuquén"
+                            required>
+                    </div>
                 </div>
 
-                <p class="estado-local">
-                    Seleccionado: <strong id="textoLocalSeleccionado">Ninguno</strong>
-                </p>
-                <p class="error-local" id="errorLocal" hidden>
-                    Por favor, seleccioná una unidad del plano antes de continuar.
-                </p>
-            </section>
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="calle_comodatario">Calle del domicilio:</label>
+                        <input type="text" id="calle_comodatario" name="calle_comodatario" placeholder="Ej: Figueroa"
+                            required>
+                    </div>
 
-            <!-- 2. DATOS DEL COMODATARIO -->
-            <h2>Datos del Comodatario</h2>
+                    <div class="campo">
+                        <label for="numero_comodatario">Número del domicilio:</label>
+                        <input type="text" id="numero_comodatario" name="numero_comodatario" placeholder="Ej: 2062"
+                            required>
+                    </div>
+                </div>
 
-            <div class="fila-campos">
+                <fieldset class="grupo-genero">
+                    <legend>Género:</legend>
+                    <div class="opciones-genero">
+                        <label class="opcion-radio">
+                            <input type="radio" name="genero" value="Hombre" required>
+                            <span>Hombre</span>
+                        </label>
+                        <label class="opcion-radio">
+                            <input type="radio" name="genero" value="Mujer" required>
+                            <span>Mujer</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- 3. DATOS DEL INMUEBLE -->
+                <h2>Datos del Inmueble</h2>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="calle_inmueble">Calle del local:</label>
+                        <input type="text" id="calle_inmueble" name="calle_inmueble" placeholder="Ej: Figueroa"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="numero_inmueble">Número del local:</label>
+                        <input type="text" id="numero_inmueble" name="numero_inmueble" placeholder="Ej: 2006" required>
+                    </div>
+                </div>
+
+
+                <h2>Plazo del comodato</h2>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="fecha_inicio">Fecha de inicio:</label>
+                        <input type="date" id="fecha_inicio" name="fecha_inicio" required>
+                    </div>
+                    <div class="campo">
+                        <label for="fecha_fin">Fecha de finalización:</label>
+                        <input type="date" id="fecha_fin" name="fecha_fin" required>
+                    </div>
+                </div>
+                <p class="error-local" id="errorFechas" hidden>La fecha de finalización debe ser posterior a la de inicio.</p>
                 <div class="campo">
-                    <label for="nombre">Nombre:</label>
-                    <input type="text" id="nombre" name="nombre" placeholder="Ej: María de los Ángeles" required>
+                    <label for="plazo_meses">Duración:</label>
+                    <input type="text" id="plazo_meses" name="plazo_meses" readonly placeholder="Se calcula con las dos fechas">
                 </div>
+                <input type="hidden" id="plazo_meses_numero" name="plazo_meses_numero">
 
-                <div class="campo">
-                    <label for="apellido">Apellido:</label>
-                    <input type="text" id="apellido" name="apellido" placeholder="Ej: Camacho" required>
-                </div>
-            </div>
+                <button type="submit">Generar Comodato</button>
+            </form>
+        </section>
 
-            <div class="fila-campos">
-                <div class="campo">
-                    <label for="cuit">CUIT:</label>
-                    <input type="text" id="cuit" name="cuit" placeholder="Ej: 27-32986616-0" required>
-                </div>
-
-                <div class="campo">
-                    <label for="ciudad_comodatario">Ciudad / Provincia:</label>
-                    <input type="text" id="ciudad_comodatario" name="ciudad_comodatario" placeholder="Ej: Neuquén"
-                        required>
-                </div>
-            </div>
-
-            <div class="fila-campos">
-                <div class="campo">
-                    <label for="calle_comodatario">Calle del domicilio:</label>
-                    <input type="text" id="calle_comodatario" name="calle_comodatario" placeholder="Ej: Figueroa"
-                        required>
-                </div>
-
-                <div class="campo">
-                    <label for="numero_comodatario">Número del domicilio:</label>
-                    <input type="text" id="numero_comodatario" name="numero_comodatario" placeholder="Ej: 2062"
-                        required>
-                </div>
-            </div>
-
-            <fieldset class="grupo-genero">
-                <legend>Género:</legend>
-                <div class="opciones-genero">
-                    <label class="opcion-radio">
-                        <input type="radio" name="genero" value="Hombre" required>
-                        <span>Hombre</span>
-                    </label>
-                    <label class="opcion-radio">
-                        <input type="radio" name="genero" value="Mujer" required>
-                        <span>Mujer</span>
-                    </label>
-                </div>
-            </fieldset>
-
-            <!-- 3. DATOS DEL INMUEBLE -->
-            <h2>Datos del Inmueble</h2>
-
-            <div class="fila-campos">
-                <div class="campo">
-                    <label for="calle_inmueble">Calle del local:</label>
-                    <input type="text" id="calle_inmueble" name="calle_inmueble" placeholder="Ej: Figueroa" required>
-                </div>
-
-                <div class="campo">
-                    <label for="numero_inmueble">Número del local:</label>
-                    <input type="text" id="numero_inmueble" name="numero_inmueble" placeholder="Ej: 2006" required>
-                </div>
-            </div>
-
-            <!-- 4. PLAZO DEL COMODATO -->
-            <h2>Plazo del Comodato</h2>
-
-            <div class="fila-campos">
-                <div class="campo">
-                    <label for="fecha_inicio">Fecha de inicio:</label>
-                    <input type="date" id="fecha_inicio" name="fecha_inicio" required>
-                </div>
-
-                <div class="campo">
-                    <label for="fecha_fin">Fecha de finalización:</label>
-                    <input type="date" id="fecha_fin" name="fecha_fin" required>
-                </div>
-            </div>
-
-            <div class="campo">
-                <label for="plazo_meses">Duración calculada en meses:</label>
-                <input type="text" id="plazo_meses" name="plazo_meses"
-                    placeholder="Se calcula automáticamente al elegir las fechas" readonly>
-                <input type="hidden" id="plazo_meses_numero" name="plazo_meses_numero" value="">
-                <p class="error-local" id="errorFechas" hidden>
-                    La fecha de finalización debe ser posterior a la fecha de inicio.
-                </p>
-            </div>
-
-            <button type="submit">Generar Comodato</button>
-        </form>
+        <svg class="hero-waves" viewBox="0 0 1600 170" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wave-back"
+                d="M0 78C170 30 210 168 410 142s265-30 390-20 205 48 345 20 255-88 455-102v130H0Z" />
+            <path class="wave-mid" d="M0 108c150-65 235 74 390 54s260-52 410-31 190 40 335 15 300-92 465-100v124H0Z" />
+            <path class="wave-front" d="M0 132c175-65 240 44 390 25s240-49 385-28 195 35 330 13 310-73 495-88v116H0Z" />
+            <path class="wave-highlight" d="M0 107c150-65 235 74 390 54s260-52 410-31 190 40 335 15 300-92 465-100" />
+        </svg>
     </main>
-    <footer>
-        <div>
-            <section>
-                <h2>Dayoub Locales</h2>
-                <p>Breve descripción del negocio o proyecto.</p>
-            </section>
 
-            <nav aria-label="Navegación principal del pie de página">
-                <h2>Navegación</h2>
+    <footer class="site-footer" id="contacto">
+        <div class="footer-decoration footer-decoration-left" aria-hidden="true"></div>
+        <div class="footer-decoration footer-decoration-right" aria-hidden="true"></div>
+        <div class="footer-main">
+            <section class="footer-brand">
+                <a href="index.html"><img src="img/DayoubLogoTexto.webp" alt="Dayoub Locales"></a>
+                <span class="footer-line"></span>
+                <p>Locales comerciales y departamentos,<br>contratos y consultas.</p>
+            </section>
+            <nav class="footer-column" aria-label="Navegación del pie de página">
+                <h2>Navegación</h2><span class="footer-line"></span>
                 <ul>
-                    <li><a href="/">Inicio</a></li>
-                    <li><a href="/locales">Locales</a></li>
-                    <li><a href="/nosotros">Nosotros</a></li>
-                    <li><a href="/contacto">Contacto</a></li>
+                    <li><a href="index.html">Inicio</a></li>
+                    <!-- <li><a href="/locales">Locales</a></li> -->
+                    <!-- <li><a href="/nosotros">Nosotros</a></li> -->
+                    <li><a href="contacto.html">Contacto</a></li>
                 </ul>
             </nav>
-
-            <section>
-                <h2>Contacto</h2>
+            <section class="footer-column footer-contact">
+                <h2>Contacto</h2><span class="footer-line"></span>
                 <address>
-                    <p>Calle Ejemplo 123</p>
-                    <p><a href="tel:+5492990000000">+54 9 299 000 0000</a></p>
-                    <p><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
+                    <p><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                            <circle cx="12" cy="10" r="2.5" />
+                        </svg> Calle Ejemplo 123</p>
+                    <p><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2Z" />
+                        </svg><a href="tel:+5492990000000">+54 9 299 000 0000</a></p>
+                    <p><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2.5" y="4.5" width="19" height="15" rx="1.5" />
+                            <path d="m3 6 9 7 9-7" />
+                        </svg><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
                 </address>
             </section>
-
+            <section class="footer-phrase">
+                <p>Espacios que<br>dan vida a<br>tus proyectos.</p><span class="footer-line"></span>
+            </section>
         </div>
-
-        <div>
-            <small>© 2026 Nombre de la marca. Todos los derechos reservados.</small>
-            <nav aria-label="Enlaces legales">
-                <ul>
-                    <li><a href="/privacidad">Política de privacidad</a></li>
-                    <li><a href="/terminos">Términos y condiciones</a></li>
-                </ul>
-            </nav>
+        <div class="footer-bottom">
+            <small>© 2026 Dayoub Locales. Todos los derechos reservados.</small>
+            <nav aria-label="Enlaces legales"><!-- <a href="/privacidad">Política de privacidad</a> --><!-- <a
+                    href="/terminos">Términos y condiciones</a> --></nav>
         </div>
     </footer>
-
-    <script src="js/comodato.js"></script>
-
+    <script src="js/comodato.js" defer></script>
 </body>
 
 </html>

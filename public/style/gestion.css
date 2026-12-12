@@ -225,3 +225,23 @@ main form textarea:focus {
     margin-bottom: 0.5rem;
   }
 }
+
+
+/* ==========================================================
+   CONTRATOS ACTIVOS — integrado al diseño de las páginas interiores
+   ========================================================== */
+.pagina-interior .main-contratos .hero-content { width: min(100% - 3.5rem, 1120px); max-width: 1120px; padding-top: clamp(2.35rem, 4.3vw, 3.8rem); padding-bottom: 6.5rem; }
+.pagina-interior .tarjeta-contratos { width: min(100%, 900px); max-width: 900px; margin: 0 auto; padding: clamp(1.25rem, 2.6vw, 2.2rem); background: linear-gradient(135deg, #fff7e9 0%, #f4e5d0 100%); border: 1px solid rgba(146,105,68,.38); border-top: 3px solid #7a303c; border-radius: 17px; box-shadow: 0 18px 42px rgba(66,37,27,.16), 0 4px 12px rgba(66,37,27,.07), inset 0 1px 0 rgba(255,255,255,.92); }
+.pagina-interior .tarjeta-contratos h2 { color:#58372b; font-family:var(--font-titulo); font-size:1.08rem; text-transform:uppercase; letter-spacing:.05em; padding-bottom:.5rem; margin-bottom:1rem; border-bottom:1px solid rgba(153,103,69,.32); }
+.pagina-interior .tarjeta-contratos h2:not(:first-of-type) { margin-top:1.65rem; }
+.pagina-interior .tarjeta-contratos .acceso { width:min(100%,390px); margin:0 auto; }
+.pagina-interior .tarjeta-contratos .acceso input { background:#fff9ef; border:1px solid rgba(174,133,88,.7); border-radius:6px; padding:.75rem .9rem; color:var(--color-marron); }
+.pagina-interior .tarjeta-contratos .acceso button { width:100%; }
+.pagina-interior .tarjeta-contratos .seccionLocales { background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.66),transparent 62%),linear-gradient(135deg,#fbf1e2 0%,#f0dfc7 100%); border:1px solid rgba(177,132,82,.32); box-shadow:0 14px 34px rgba(66,37,27,.12),inset 0 1px 0 rgba(255,255,255,.9); }
+.pagina-interior .tarjeta-contratos .local-btn[data-estado="disponible"] { background:linear-gradient(145deg,rgba(137,190,105,.20),rgba(89,173,46,.075)); box-shadow:inset 0 0 42px rgba(89,173,46,.10),inset 0 1px 14px rgba(255,255,255,.5); }
+.pagina-interior .tarjeta-contratos .local-btn[data-estado="ocupado"] { background:linear-gradient(145deg,rgba(164,94,99,.18),rgba(122,48,60,.075)); box-shadow:inset 0 0 42px rgba(122,48,60,.10),inset 0 1px 14px rgba(255,255,255,.48); }
+.pagina-interior .tarjeta-contratos .local-btn[data-estado="mantenimiento"] { background:repeating-linear-gradient(135deg,rgba(196,158,105,.16) 0 10px,rgba(255,250,240,.48) 10px 20px); }
+.pagina-interior .tarjeta-contratos .contrato-card { background:linear-gradient(135deg,#fff9ef,#f4e5d0); border:1px solid rgba(174,133,88,.55); border-radius:10px; box-shadow:0 7px 18px rgba(66,37,27,.07); }
+.pagina-interior .tarjeta-contratos .contrato-card h3 { color:#58372b; }
+.pagina-interior .tarjeta-contratos .btn-pdf { border-radius:999px; box-shadow:0 4px 12px rgba(66,37,27,.12); }
+@media(max-width:700px) { .pagina-interior .main-contratos .hero-content { width:calc(100% - 1.5rem); padding-top:2rem; padding-bottom:5.7rem; } .pagina-interior .tarjeta-contratos { padding:1.05rem; } }

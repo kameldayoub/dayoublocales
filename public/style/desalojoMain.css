@@ -530,3 +530,96 @@
     font-size: 0.5em;
   }
 }
+
+/* ==========================================================
+   AJUSTES VISUALES — continuidad con Inicio
+   ========================================================== */
+
+/* La página interior ocupa todo el ancho: evita las franjas laterales. */
+.pagina-interior main.main-desalojo {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 102px);
+  margin: 0;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(194, 139, 91, .15), transparent 36%),
+    radial-gradient(ellipse at 14% 25%, rgba(255, 249, 235, .36), transparent 44%),
+    linear-gradient(112deg, #f5e7d4 0%, #f0dfc8 58%, #ead2b4 100%);
+}
+
+/* La maceta y las hojas ya están dibujadas en el HTML como en Inicio.
+   Evitamos sumar una segunda maceta desde el pseudo-elemento interior. */
+.pagina-interior main.main-desalojo::before {
+  display: none;
+}
+
+.pagina-interior .main-desalojo .hero-content {
+  width: min(100% - 3rem, 1190px);
+  margin: 0 auto;
+  padding: clamp(3.2rem, 6vw, 5rem) 0 7.5rem;
+}
+
+/* Tarjeta del formulario: beige opaco, no vidrio/transparencia. */
+.pagina-interior .main-desalojo form {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 3.5vw, 2.6rem);
+  background: linear-gradient(135deg, #fff7e9 0%, #f4e5d0 100%);
+  border: 1px solid rgba(146, 105, 68, .38);
+  border-top: 3px solid #7a303c;
+  border-radius: 17px;
+  box-shadow:
+    0 18px 42px rgba(66, 37, 27, .16),
+    0 4px 12px rgba(66, 37, 27, .07),
+    inset 0 1px 0 rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Plano y leyenda conservan el acabado suave del boceto. */
+.pagina-interior .main-desalojo .seccionLocales {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.66), transparent 62%),
+    linear-gradient(135deg, #fbf1e2 0%, #f0dfc7 100%);
+  border: 1px solid rgba(177, 132, 82, .32);
+  box-shadow:
+    0 14px 34px rgba(66, 37, 27, .12),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Campos con superficie crema sólida y bordes cálidos. */
+.pagina-interior .main-desalojo form input:not([type="radio"]),
+.pagina-interior .main-desalojo form select,
+.pagina-interior .main-desalojo form textarea {
+  background: #fff9ef;
+  border: 1px solid rgba(174, 133, 88, .7);
+  border-radius: 6px;
+}
+
+.pagina-interior .main-desalojo form input:focus,
+.pagina-interior .main-desalojo form select:focus,
+.pagina-interior .main-desalojo form textarea:focus {
+  border-color: #98472f;
+  box-shadow: 0 0 0 3px rgba(152, 71, 47, .13);
+}
+
+@media (max-width: 700px) {
+  .pagina-interior main.main-desalojo {
+    min-height: auto;
+  }
+
+  .pagina-interior .main-desalojo .hero-content {
+    width: calc(100% - 1.5rem);
+    padding: 2.5rem 0 6.5rem;
+  }
+
+  .pagina-interior .main-desalojo form {
+    padding: 1.2rem;
+  }
+}

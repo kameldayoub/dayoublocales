@@ -95,9 +95,9 @@ formulario.addEventListener("submit", async (e) => {
     genero: generoSeleccionado ? generoSeleccionado.value : "",
     calle_inmueble: document.getElementById("calle_inmueble").value.trim(),
     numero_inmueble: document.getElementById("numero_inmueble").value.trim(),
-    fecha_inicio: inputFechaInicio.value,
-    fecha_fin: inputFechaFin.value,
-    plazo_meses: inputPlazoMeses.value,
+    fecha_inicio: inputFechaInicio?.value ?? "",
+    fecha_fin: inputFechaFin?.value ?? "",
+    plazo_meses: inputPlazoMeses?.value ?? "",
     plazo_meses_numero: inputPlazoMesesNumero
       ? inputPlazoMesesNumero.value
       : "",

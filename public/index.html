@@ -1,79 +1,119 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dayoub Locales</title>
-
-    <!-- Fuentes: Cinzel, Lora y Montserrat -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Logo en la pestaña del navegador -->
-    <link rel="icon" href="img/DayoubLogo.png" type="image/png">
-
-    <!-- Tus fuentes y archivos CSS -->
-    <link rel="stylesheet" href="style/indexMain.css">
-    <link rel="stylesheet" href="style/default.css">
-    <link rel="stylesheet" href="style/headerNav.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3b211b">
+  <meta name="description" content="Dayoub Locales: gestión de locales, contratos y consultas.">
+  <title>Dayoub Locales | Tu espacio, nuestro compromiso</title>
+  <link rel="icon" href="img/DayoubLogo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/default.css">
+  <link rel="stylesheet" href="style/headerNav.css">
+  <link rel="stylesheet" href="style/indexMain.css">
 </head>
+<body id="inicio">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="header-logo" href="index.html" aria-label="Dayoub Locales, inicio">
+        <img src="img/DayoubLogoTexto.webp" alt="Dayoub Locales">
+      </a>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a class="active" href="index.html" aria-current="page">Inicio</a>
+        <!-- <a href="/locales">Locales</a> -->
+        <!-- <a href="/nosotros">Nosotros</a> -->
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <a href="contratos.html" class="header-boton">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l4.5 4.5v13.9H6zM14 2.8v4.8h4.5M9 12h6M9 16h6"/></svg>
+        <span>Contratos activos</span>
+      </a>
+    </div>
+  </header>
 
-<body>
-    <header>
-        <div class="header-logo">
-            <a href="index.html">
-                <img src="img/DayoubLogoTexto.png" alt="DayoubLocales">
-            </a>
-        </div>
-        <a href="contratos.html" class="header-boton">Contratos activos</a>
-    </header>
-    <main>
-        <h1 class="main-title">Bienvenido a Dayoub Locales</h1>
-        <p class="main-description">Desea crear un PDF de alguno de estos documentos?</p>
-        <a href="comodato.html" class="main-button">Crear Comodato de un local</a>
-        <a href="desalojo.html" class="main-button">Crear Desalojo de un local</a>
-        <a href="contacto.html" class="main-button">Consultar por un local</a>
+  <main class="home-hero">
+    <div class="hero-sun" aria-hidden="true"></div>
+    <div class="hero-leaves hero-leaves-left" aria-hidden="true">
+      <svg viewBox="0 0 230 430" preserveAspectRatio="xMidYMid meet">
+        <path class="branch" d="M-20 415C58 322 75 218 158 20"/>
+        <path class="leaf" d="M60 285C8 279-5 235 8 190c43 17 67 48 52 95Z"/>
+        <path class="leaf" d="M91 224C52 177 67 130 111 99c21 46 17 91-20 125Z"/>
+        <path class="leaf" d="M119 159C106 103 137 65 190 52c1 53-23 91-71 107Z"/>
+        <path class="leaf" d="M36 345C-12 360-44 333-56 284c48 2 82 22 92 61Z"/>
+      </svg>
+    </div>
+    <div class="hero-plant" aria-hidden="true">
+      <img src="img/maceta-realista.webp" alt="">
+    </div>
 
-    </main>
-    <footer>
-        <div>
-            <section>
-                <h2>Dayoub Locales</h2>
-                <p>Breve descripción del negocio o proyecto.</p>
-            </section>
+    <section class="hero-content" aria-labelledby="hero-title">
+      <p class="eyebrow">Tu espacio, nuestro compromiso <span></span></p>
+      <h1 class="main-title" id="hero-title">Bienvenido a <span>Dayoub Locales</span></h1>
+      <p class="main-description">¿Qué necesitás hacer hoy?</p>
+      <span class="title-underline" aria-hidden="true"></span>
 
-            <nav aria-label="Navegación principal del pie de página">
-                <h2>Navegación</h2>
-                <ul>
-                    <li><a href="/">Inicio</a></li>
-                    <li><a href="/locales">Locales</a></li>
-                    <li><a href="/nosotros">Nosotros</a></li>
-                    <li><a href="/contacto">Contacto</a></li>
-                </ul>
-            </nav>
+      <div class="main-actions">
+        <a href="comodato.html" class="main-button">
+          <span class="action-icon terra" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="m5 22 19-16 19 16M10 19v23h28V19M19 42V28h10v14M18 18h12v8H18z"/></svg>
+          </span>
+          <span class="action-label">Crear comodato de un local<small>Completá los datos y descargá el PDF</small></span>
+          <span class="action-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="desalojo.html" class="main-button">
+          <span class="action-icon bordo" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M11 5h19l8 8v30H11zM30 5v9h8M17 21h14M17 27h8M18 36l13-13M29 36h.1M19 24h.1"/></svg>
+          </span>
+          <span class="action-label">Crear desalojo de un local<small>Generá el PDF de desocupación</small></span>
+          <span class="action-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="contacto.html" class="main-button">
+          <span class="action-icon beige" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="18" cy="15" r="7"/><path d="M5 40v-5c0-7 5-11 13-11s13 4 13 11v5zM31 10a7 7 0 0 1 0 14M34 26c6 1 9 5 9 10v4H34"/></svg>
+          </span>
+          <span class="action-label">Consultar por un local<small>Elegí una unidad y escribinos</small></span>
+          <span class="action-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
 
-            <section>
-                <h2>Contacto</h2>
-                <address>
-                    <p>Calle Ejemplo 123</p>
-                    <p><a href="tel:+5492990000000">+54 9 299 000 0000</a></p>
-                    <p><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
-                </address>
-            </section>
-        </div>
+    <svg class="hero-waves" viewBox="0 0 1600 170" preserveAspectRatio="none" aria-hidden="true">
+      <path class="wave-back" d="M0 78C170 30 210 168 410 142s265-30 390-20 205 48 345 20 255-88 455-102v130H0Z"/>
+      <path class="wave-mid" d="M0 108c150-65 235 74 390 54s260-52 410-31 190 40 335 15 300-92 465-100v124H0Z"/>
+      <path class="wave-front" d="M0 132c175-65 240 44 390 25s240-49 385-28 195 35 330 13 310-73 495-88v116H0Z"/>
+      <path class="wave-highlight" d="M0 107c150-65 235 74 390 54s260-52 410-31 190 40 335 15 300-92 465-100"/>
+    </svg>
+  </main>
 
-        <div>
-            <small>© 2026 Nombre de la marca. Todos los derechos reservados.</small>
-            <nav aria-label="Enlaces legales">
-                <ul>
-                    <li><a href="/privacidad">Política de privacidad</a></li>
-                    <li><a href="/terminos">Términos y condiciones</a></li>
-                </ul>
-            </nav>
-        </div>
-    </footer>
+  <footer class="site-footer" id="contacto">
+    <div class="footer-decoration footer-decoration-left" aria-hidden="true"></div>
+    <div class="footer-decoration footer-decoration-right" aria-hidden="true"></div>
+    <div class="footer-main">
+      <section class="footer-brand">
+        <a href="index.html"><img src="img/DayoubLogoTexto.webp" alt="Dayoub Locales"></a>
+        <span class="footer-line"></span>
+        <p>Locales comerciales y departamentos,<br>contratos y consultas.</p>
+      </section>
+      <nav class="footer-column" aria-label="Navegación del pie de página">
+        <h2>Navegación</h2><span class="footer-line"></span>
+        <ul><li><a href="index.html">Inicio</a></li><!-- <li><a href="/locales">Locales</a></li> --><!-- <li><a href="/nosotros">Nosotros</a></li> --><li><a href="contacto.html">Contacto</a></li></ul>
+      </nav>
+      <section class="footer-column footer-contact">
+        <h2>Contacto</h2><span class="footer-line"></span>
+        <address>
+          <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Calle Ejemplo 123</p>
+          <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2Z"/></svg><a href="tel:+5492990000000">+54 9 299 000 0000</a></p>
+          <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
+        </address>
+      </section>
+      <section class="footer-phrase"><p>Espacios que<br>dan vida a<br>tus proyectos.</p><span class="footer-line"></span></section>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Dayoub Locales. Todos los derechos reservados.</small>
+      <nav aria-label="Enlaces legales"><!-- <a href="/privacidad">Política de privacidad</a> --><!-- <a href="/terminos">Términos y condiciones</a> --></nav>
+    </div>
+  </footer>
 </body>
-
 </html>

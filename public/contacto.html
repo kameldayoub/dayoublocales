@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap"
         rel="stylesheet">
 
     <!-- Logo en la pestaña del navegador -->
@@ -18,22 +18,39 @@
 
     <!-- Tus fuentes y archivos CSS -->
     <link rel="stylesheet" href="style/default.css">
+    <link rel="stylesheet" href="style/indexMain.css">
     <link rel="stylesheet" href="style/comodatoMain.css">
+    <link rel="stylesheet" href="style/planoLocales.css">
     <link rel="stylesheet" href="style/gestion.css">
     <link rel="stylesheet" href="style/headerNav.css">
+    <link rel="stylesheet" href="style/interiorPages.css">
 </head>
 
-<body>
-    <header>
-        <div class="header-logo">
-            <a href="index.html">
-                <img src="img/DayoubLogoTexto.png" alt="DayoubLocales">
-            </a>
+<body class="pagina-interior">
+    <header class="site-header">
+    <div class="header-inner">
+      <a class="header-logo" href="index.html" aria-label="Dayoub Locales, inicio">
+        <img src="img/DayoubLogoTexto.webp" alt="Dayoub Locales">
+      </a>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <!-- <a href="/locales">Locales</a> -->
+        <!-- <a href="/nosotros">Nosotros</a> -->
+        <a class="active" href="contacto.html" aria-current="page">Contacto</a>
+      </nav>
+      <a href="contratos.html" class="header-boton">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l4.5 4.5v13.9H6zM14 2.8v4.8h4.5M9 12h6M9 16h6"/></svg>
+        <span>Contratos activos</span>
+      </a>
+    </div>
+  </header>
+    <main class="page-contacto">
+        <div class="contacto-decoracion" aria-hidden="true">
+            <div class="hero-sun"></div>
+            <div class="hero-plant"><img src="img/maceta-realista.webp" alt=""></div>
         </div>
-        <a href="contratos.html" class="header-boton">Contratos activos</a>
-    </header>
-    <main>
-        <h1>Consultar por un local</h1>
+        <div class="contacto-contenido">
+        <h1 class="titulo-pagina">Consultar por un local</h1>
 
         <form id="formContacto">
             <!-- 1. PLANO DE LOCALES -->
@@ -49,54 +66,62 @@
                     <button type="button" class="tab-piso" role="tab" aria-selected="false" data-piso="3">Planta 3</button>
                 </nav>
                 <div class="plano-botones" data-piso="1" data-tipo="comercial">
-                    <button type="button" class="local-opcion local-btn" data-local="Local 8" role="radio" aria-checked="false">
+                    <button type="button" class="local-opcion local-btn" data-local="Local 8" data-estado="disponible" role="radio" aria-checked="false">
                         <span>Local 8</span>
                     </button>
-                    <button type="button" class="local-opcion local-btn local-doble" data-local="Local 2" role="radio" aria-checked="false">
+                    <button type="button" class="local-opcion local-btn local-doble" data-local="Local 2" data-estado="ocupado" role="radio" aria-checked="false">
                         <span>Local 2</span>
                     </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Local 9" role="radio" aria-checked="false">
+                    <button type="button" class="local-opcion local-btn" data-local="Local 9" data-estado="mantenimiento" role="radio" aria-checked="false">
                         <span>Local 9</span>
                     </button>
-                    <button type="button" class="local-opcion local-btn local-esquina" data-local="Local 4" role="radio" aria-checked="false">
+                    <button type="button" class="local-opcion local-btn local-esquina" data-local="Local 4" data-estado="disponible" role="radio" aria-checked="false">
                         <span>Local 4</span>
                     </button>
                 </div>
                 <div class="plano-botones" data-piso="2" data-tipo="residencial" hidden>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 1" role="radio" aria-checked="false">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 1" data-estado="disponible" role="radio" aria-checked="false">
                         <span>Departamento 1</span>
                     </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 2" role="radio" aria-checked="false">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 2" data-estado="disponible" role="radio" aria-checked="false">
                         <span>Departamento 2</span>
                     </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 3" role="radio" aria-checked="false">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 3" data-estado="disponible" role="radio" aria-checked="false">
                         <span>Departamento 3</span>
                     </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 4" role="radio" aria-checked="false">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 4" data-estado="disponible" role="radio" aria-checked="false">
                         <span>Departamento 4</span>
                     </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 5" role="radio" aria-checked="false" disabled aria-disabled="true">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 5" data-estado="mantenimiento" role="radio" aria-checked="false" disabled aria-disabled="true">
                         <span>Departamento 5<small>Clausurado</small></span>
                     </button>
                 </div>
                 <div class="plano-botones" data-piso="3" data-tipo="residencial" hidden>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 6" role="radio" aria-checked="false" disabled aria-disabled="true">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 6" data-estado="mantenimiento" role="radio" aria-checked="false" disabled aria-disabled="true">
                         <span>Departamento 6<small>Clausurado</small></span>
                     </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 7" role="radio" aria-checked="false" disabled aria-disabled="true">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 7" data-estado="mantenimiento" role="radio" aria-checked="false" disabled aria-disabled="true">
                         <span>Departamento 7<small>Clausurado</small></span>
                     </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 8" role="radio" aria-checked="false" disabled aria-disabled="true">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 8" data-estado="mantenimiento" role="radio" aria-checked="false" disabled aria-disabled="true">
                         <span>Departamento 8<small>Clausurado</small></span>
                     </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 9" role="radio" aria-checked="false" disabled aria-disabled="true">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 9" data-estado="mantenimiento" role="radio" aria-checked="false" disabled aria-disabled="true">
                         <span>Departamento 9<small>Clausurado</small></span>
                     </button>
-                    <button type="button" class="local-opcion local-btn" data-local="Departamento 10" role="radio" aria-checked="false" disabled aria-disabled="true">
+                    <button type="button" class="local-opcion local-btn" data-local="Departamento 10" data-estado="mantenimiento" role="radio" aria-checked="false" disabled aria-disabled="true">
                         <span>Departamento 10<small>Clausurado</small></span>
                     </button>
                 </div>
 
+                <div class="leyenda-estados" aria-label="Estados de los locales">
+                        <span class="leyenda-item"><span class="leyenda-muestra disponible"
+                                aria-hidden="true"></span>Disponible</span>
+                        <span class="leyenda-item"><span class="leyenda-muestra ocupado"
+                                aria-hidden="true"></span>Ocupado</span>
+                        <span class="leyenda-item"><span class="leyenda-muestra mantenimiento"
+                                aria-hidden="true"></span>En mantenimiento</span>
+                    </div>
                 <p class="estado-local">
                     Seleccionado: <strong id="textoLocalSeleccionado">Ninguno</strong>
                 </p>
@@ -142,12 +167,12 @@
             <div class="fila-campos">
                 <div class="campo">
                     <label for="nombre">Nombre:</label>
-                    <input type="text" id="nombre" name="nombre" maxlength="80" placeholder="Ej: María" required>
+                    <input type="text" id="nombre" name="nombre" autocomplete="given-name" maxlength="80" placeholder="Ej: María" required>
                 </div>
 
                 <div class="campo">
                     <label for="apellido">Apellido:</label>
-                    <input type="text" id="apellido" name="apellido" maxlength="80" placeholder="Ej: Camacho" required>
+                    <input type="text" id="apellido" name="apellido" autocomplete="family-name" maxlength="80" placeholder="Ej: Camacho" required>
                 </div>
             </div>
 
@@ -185,44 +210,58 @@
             <button type="submit">Enviar consulta</button>
             <p id="mensajeForm" hidden></p>
         </form>
+        </div>
+        <svg class="hero-waves contacto-waves" viewBox="0 0 1600 170" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wave-back" d="M0 78C170 30 210 168 410 142s265-30 390-20 205 48 345 20 255-88 455-102v130H0Z" />
+            <path class="wave-mid" d="M0 108c150-65 235 74 390 54s260-52 410-31 190 40 335 15 300-92 465-100v124H0Z" />
+            <path class="wave-front" d="M0 132c175-65 240 44 390 25s240-49 385-28 195 35 330 13 310-73 495-88v116H0Z" />
+            <path class="wave-highlight" d="M0 107c150-65 235 74 390 54s260-52 410-31 190 40 335 15 300-92 465-100" />
+        </svg>
     </main>
 
-    <footer>
-        <div>
-            <section>
-                <h2>Dayoub Locales</h2>
-                <p>Breve descripción del negocio o proyecto.</p>
+    <footer class="site-footer" id="contacto">
+        <div class="footer-decoration footer-decoration-left" aria-hidden="true"></div>
+        <div class="footer-decoration footer-decoration-right" aria-hidden="true"></div>
+        <div class="footer-main">
+            <section class="footer-brand">
+                <a href="index.html"><img src="img/DayoubLogoTexto.webp" alt="Dayoub Locales"></a>
+                <span class="footer-line"></span>
+                <p>Locales comerciales y departamentos,<br>contratos y consultas.</p>
             </section>
-
-            <nav aria-label="Navegación principal del pie de página">
-                <h2>Navegación</h2>
+            <nav class="footer-column" aria-label="Navegación del pie de página">
+                <h2>Navegación</h2><span class="footer-line"></span>
                 <ul>
-                    <li><a href="/">Inicio</a></li>
-                    <li><a href="/locales">Locales</a></li>
-                    <li><a href="/nosotros">Nosotros</a></li>
-                    <li><a href="/contacto">Contacto</a></li>
+                    <li><a href="index.html">Inicio</a></li>
+                    <!-- <li><a href="/locales">Locales</a></li> -->
+                    <!-- <li><a href="/nosotros">Nosotros</a></li> -->
+                    <li><a href="contacto.html">Contacto</a></li>
                 </ul>
             </nav>
-
-            <section>
-                <h2>Contacto</h2>
+            <section class="footer-column footer-contact">
+                <h2>Contacto</h2><span class="footer-line"></span>
                 <address>
-                    <p>Calle Ejemplo 123</p>
-                    <p><a href="tel:+5492990000000">+54 9 299 000 0000</a></p>
-                    <p><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
+                    <p><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                            <circle cx="12" cy="10" r="2.5" />
+                        </svg> Calle Ejemplo 123</p>
+                    <p><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2Z" />
+                        </svg><a href="tel:+5492990000000">+54 9 299 000 0000</a></p>
+                    <p><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2.5" y="4.5" width="19" height="15" rx="1.5" />
+                            <path d="m3 6 9 7 9-7" />
+                        </svg><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
                 </address>
             </section>
-
+            <section class="footer-phrase">
+                <p>Espacios que<br>dan vida a<br>tus proyectos.</p><span class="footer-line"></span>
+            </section>
         </div>
-
-        <div>
-            <small>© 2026 Nombre de la marca. Todos los derechos reservados.</small>
-            <nav aria-label="Enlaces legales">
-                <ul>
-                    <li><a href="/privacidad">Política de privacidad</a></li>
-                    <li><a href="/terminos">Términos y condiciones</a></li>
-                </ul>
-            </nav>
+        <div class="footer-bottom">
+            <small>© 2026 Dayoub Locales. Todos los derechos reservados.</small>
+            <nav aria-label="Enlaces legales"><!-- <a href="/privacidad">Política de privacidad</a> --><!-- <a
+                    href="/terminos">Términos y condiciones</a> --></nav>
         </div>
     </footer>
 

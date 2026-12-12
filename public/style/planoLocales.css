@@ -1,0 +1,244 @@
+/* =====================================================
+   PLANO DE LOCALES — estética Dayoub Locales
+   Los estados se configuran con data-estado en cada botón:
+   disponible | ocupado | mantenimiento
+   ===================================================== */
+.seccionLocales {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 1.25rem 0 1.75rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(177, 132, 82, .28);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(194, 143, 91, .15), transparent 36%),
+    linear-gradient(135deg, rgba(255, 250, 239, .98), rgba(245, 229, 204, .96));
+  box-shadow: 0 14px 34px rgba(66, 37, 27, .10), inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+.seccionLocales::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 240px;
+  height: 240px;
+  right: -105px;
+  top: -125px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 125, 77, .14), transparent 70%);
+  pointer-events: none;
+}
+
+.instruccion-locales {
+  color: #674638;
+  font-family: var(--font-cuerpo, 'Lora', serif);
+  line-height: 1.65;
+  margin: 0 0 1rem;
+}
+
+.tabs-pisos {
+  display: flex;
+  gap: .45rem;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.tab-piso {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: .75rem .65rem;
+  border: 1px solid rgba(164, 119, 69, .7);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, #f8edda, #ead8bd);
+  color: #583426;
+  font: 600 .82rem/1.2 var(--font-ui, 'Montserrat', sans-serif);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.tab-piso:hover,
+.tab-piso:focus-visible {
+  background: #f7e8d0;
+  outline: 2px solid rgba(177, 91, 57, .3);
+  outline-offset: 2px;
+}
+
+.tab-piso.activo {
+  position: relative;
+  z-index: 2;
+  color: #fff5e5;
+  border-color: #762f36;
+  background: linear-gradient(135deg, #873d3d, #672831);
+  box-shadow: 0 7px 16px rgba(89, 37, 39, .2);
+}
+
+.plano-botones {
+  display: flex;
+  width: 100%;
+  max-width: 860px;
+  min-height: clamp(135px, 18vw, 205px);
+  aspect-ratio: 700 / 180;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #b58a4d;
+  border-radius: 0 0 58px 0;
+  background: #f8efdf;
+  filter: drop-shadow(0 10px 15px rgba(66, 37, 27, .14));
+}
+
+.plano-botones[hidden] { display: none; }
+
+.local-btn {
+  position: relative;
+  z-index: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem .4rem;
+  border: 0;
+  border-right: 1px solid rgba(164, 119, 69, .8);
+  border-radius: 0;
+  background: linear-gradient(145deg, rgba(255,255,255,.55), rgba(244,231,210,.58));
+  color: #4b2c20;
+  font: 600 clamp(.68rem, 1.35vw, .9rem)/1.3 var(--font-ui, 'Montserrat', sans-serif);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: box-shadow .2s ease, filter .2s ease, background .2s ease;
+}
+
+.local-btn:last-child { border-right: 0; border-bottom-right-radius: 58px 42%; }
+.local-btn.local-doble { flex: 2 1 0; }
+.local-btn.local-doble::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 2px dashed rgba(164, 119, 69, .8);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.local-btn span {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  padding: .2rem .4rem;
+  border-radius: 5px;
+  background: transparent;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Disponible: verde solicitado (#59AD2E), aplicado como velo interno suave. */
+.local-btn[data-estado="disponible"] {
+  background: linear-gradient(145deg, rgba(89,173,46,.20), rgba(89,173,46,.09));
+  box-shadow: inset 0 0 34px rgba(89,173,46,.13);
+}
+.local-btn[data-estado="disponible"]::after,
+.local-btn[data-estado="ocupado"]::after,
+.local-btn[data-estado="mantenimiento"]::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.local-btn[data-estado="disponible"]::after { box-shadow: inset 0 0 24px rgba(89,173,46,.13); }
+
+/* Ocupado: bordó tenue, sin bloque rojo saturado. */
+.local-btn[data-estado="ocupado"] {
+  background: linear-gradient(145deg, rgba(132,48,57,.19), rgba(132,48,57,.08));
+  box-shadow: inset 0 0 34px rgba(132,48,57,.12);
+}
+.local-btn[data-estado="ocupado"]::after { box-shadow: inset 0 0 24px rgba(132,48,57,.14); }
+
+/* Mantenimiento: tramado diagonal cálido, siguiendo el ejemplo aportado. */
+.local-btn[data-estado="mantenimiento"] {
+  background: repeating-linear-gradient(135deg, rgba(190,143,91,.20) 0 10px, rgba(255,249,237,.5) 10px 20px);
+  color: #765b42;
+}
+.local-btn[data-estado="mantenimiento"]::after { box-shadow: inset 0 0 22px rgba(170,119,65,.12); }
+
+.local-btn:hover:not(:disabled),
+.local-btn:focus-visible:not(:disabled) {
+  z-index: 3;
+  filter: brightness(1.035);
+  outline: 2px solid rgba(177, 91, 57, .65);
+  outline-offset: -4px;
+}
+
+/* Selección: contorno dorado y halo, sin tapar el color del estado. */
+.local-btn.activo,
+.local-btn.seleccionado {
+  z-index: 4;
+  color: #43271d;
+  outline: 3px solid #a95a3b;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 2px rgba(255,245,224,.75), inset 0 0 28px rgba(169,90,59,.12);
+}
+.local-btn.local-doble.activo::before,
+.local-btn.local-doble.seleccionado::before { border-left-color: rgba(130,83,48,.9); }
+
+.local-btn:disabled,
+.local-btn:disabled:hover {
+  cursor: not-allowed;
+  color: rgba(75,44,32,.58);
+  background: repeating-linear-gradient(135deg, #f1e6d3 0 9px, #e7d8c2 9px 18px);
+  filter: grayscale(.12);
+  outline: none;
+}
+.local-btn:disabled span { background: transparent; }
+.local-btn small { display: block; margin-top: .25rem; font-size: .65em; font-weight: 500; letter-spacing: .04em; }
+
+.leyenda-estados {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: 1.25rem auto .25rem;
+}
+
+.leyenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .65rem .9rem;
+  border: 1px solid rgba(176, 132, 82, .22);
+  border-radius: 12px;
+  background: rgba(255, 248, 235, .72);
+  box-shadow: 0 5px 13px rgba(66, 37, 27, .07);
+  color: #56382b;
+  font: 500 .78rem/1.2 var(--font-ui, 'Montserrat', sans-serif);
+}
+
+.leyenda-muestra { width: 13px; height: 13px; flex: 0 0 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(60,35,25,.12); }
+.leyenda-muestra.disponible { background: #59ad2e; }
+.leyenda-muestra.ocupado { background: #963f49; }
+.leyenda-muestra.mantenimiento { background: repeating-linear-gradient(135deg, #c38a42 0 3px, #f0d8b4 3px 6px); }
+
+.estado-local { margin: 1rem 0 0; color: #684838; font-family: var(--font-cuerpo, 'Lora', serif); }
+.estado-local strong { color: #4a2a20; }
+
+@media (max-width: 600px) {
+  .seccionLocales { padding: 1rem .7rem; border-radius: 14px; }
+  .tabs-pisos { gap: .25rem; }
+  .tab-piso { min-height: 43px; padding: .65rem .25rem; font-size: .68rem; letter-spacing: .015em; }
+  .plano-botones { min-height: 125px; aspect-ratio: 560 / 190; border-radius: 0 34px 34px 12px; }
+  .local-btn { padding: .4rem .12rem; font-size: clamp(.56rem, 2.1vw, .72rem); letter-spacing: 0; }
+  .local-btn span { padding: .12rem .08rem; }
+  .local-btn:last-child { border-bottom-right-radius: 34px 42%; }
+  .leyenda-estados { gap: .4rem; }
+  .leyenda-item { padding: .55rem .6rem; font-size: .67rem; }
+}

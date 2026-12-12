@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function mostrarContenido() {
     acceso.hidden = true;
     contenido.hidden = false;
+    pintarEstados();
   }
 
   async function pedir(url) {
@@ -30,6 +31,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (!respuesta.ok) throw new Error(data.error || 'No se pudo consultar.');
     return data;
+  }
+
+  // Colorea cada unidad según su contrato vigente
+  function pintarEstados() {
+    document.querySelectorAll('.local-opcion:not(:disabled)').forEach(async (boton) => {
+      if (boton.dataset.estado === 'mantenimiento') return;
+      try {
+        const data = await pedir(`/api/contratos/local/${encodeURIComponent(boton.dataset.local)}`);
+        boton.dataset.estado = data.estado === 'ocupado' ? 'ocupado' : 'disponible';
+      } catch (error) {
+        console.error(error);
+      }
+    });
   }
 
   // --- Acceso con clave ---
